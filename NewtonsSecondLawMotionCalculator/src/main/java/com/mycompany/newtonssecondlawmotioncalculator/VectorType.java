@@ -1,8 +1,10 @@
 package com.mycompany.newtonssecondlawmotioncalculator;
 
 public enum VectorType {
-    ACCELERATION("Acceleration"),
-    FORCE("Force");
+    NET_ACCELERATION("Net Acceleration"),
+    NET_FORCE("Net Force"),
+    FORCE("Force"),
+    ACCELERATION("Acceleration");
 
     private final String name;
 

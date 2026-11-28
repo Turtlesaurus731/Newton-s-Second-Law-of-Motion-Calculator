@@ -24,6 +24,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Shape;
 import javafx.util.converter.DoubleStringConverter;
 import lombok.Getter;
+import lombok.Setter;
 import org.joml.Vector2d;
 
 /**
@@ -59,14 +60,17 @@ public class CalculatorController implements Initializable {
 
     //Temporary before enzo fix on his end
     @FXML
-    private CheckBox darkModeToggleCheckBox;
+    @Getter private CheckBox darkModeToggleCheckBox;
+
+
+    public static boolean netAccelerationIsSelected;
+
+    @Setter
+    private VectorHoverDetailsController hoverDetailsController;
+
     /**
      * Initializes the controller class.
      */
-    public static boolean isSelected;
-
-    private VectorHoverDetailsController hoverDetailsController;
-
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // Detect changes in list view and re-render diagram
@@ -86,7 +90,7 @@ public class CalculatorController implements Initializable {
         }
 
         // Filter user input for number fields
-        UnaryOperator<TextFormatter.Change> numberFilter = change -> {
+        UnaryOperator<TextFormatter.Change> vectorFilter = change -> {
             String newText = change.getControlNewText();
             
             if (newText.matches("-?\\d*\\.?\\d*")) {
@@ -96,12 +100,42 @@ public class CalculatorController implements Initializable {
             return null;
         };
 
-        xForceVectorTextField.setTextFormatter(new TextFormatter<Double>(new DoubleStringConverter(), null, numberFilter));
-        yForceVectorTextField.setTextFormatter(new TextFormatter<Double>(new DoubleStringConverter(), null, numberFilter));
-        massTextField.setTextFormatter(new TextFormatter<Double>(new DoubleStringConverter(), null, numberFilter));
+        UnaryOperator<TextFormatter.Change> massFilter = change -> {
+            String newText = change.getControlNewText();
 
+            if (newText.matches("\\d*\\.?\\d*")) {
+                return change;
+            }
+
+            return null;
+        };
+
+        xForceVectorTextField.setTextFormatter(new TextFormatter<Double>(new DoubleStringConverter(), null, vectorFilter));
+        yForceVectorTextField.setTextFormatter(new TextFormatter<Double>(new DoubleStringConverter(), null, vectorFilter));
+        massTextField.setTextFormatter(new TextFormatter<Double>(new DoubleStringConverter(), null, massFilter));
+
+        // Update mass value only when text is a valid double
+        massTextField.textProperty().addListener((obs, oldText, newText) -> {
+            if (newText == null || newText.isBlank()) {
+                return;
+            }
+
+            try {
+                double mass = Double.parseDouble(newText);
+                if (Double.isFinite(mass)) {
+                    FreeBodyLogic.setMass(mass);
+                    if (netAccelerationIsSelected) {
+                        FreeBodyDiagram.render();
+                    }
+                }
+            } catch (NumberFormatException | IOException ignored) {
+                // Ignore incomplete input such as "." or render error
+            }
+        });
+
+        // Update net acceleration selected
         netAccelerationCheckBox.selectedProperty().addListener(ov->{
-            isSelected = netAccelerationCheckBox.isSelected();
+            netAccelerationIsSelected = netAccelerationCheckBox.isSelected();
             try {
                 FreeBodyDiagram.render();
             } catch (IOException e) {
@@ -123,12 +157,13 @@ public class CalculatorController implements Initializable {
         String uuid = UUID.randomUUID().toString();
         Vector2d vector = new Vector2d(x, y);
 
-        VisualVector visualVector = new VisualVector(uuid, vector, VectorType.FORCE, Color.DARKGRAY);
+        VisualVector visualVector = new VisualVector(uuid, vector, VectorType.FORCE, Color.BLACK);
 
         FreeBodyLogic.getVisualVectors().put(visualVector.getUuid(), visualVector);
         FreeBodyLogic.setForceVector(uuid, visualVector.getVector());
 
         forceVectorListView.getItems().add(visualVector);
+        updateForceVectorOrders();
     }
 
     @FXML
@@ -147,6 +182,7 @@ public class CalculatorController implements Initializable {
 
         // Remove the visual vector from the list view (and de-render it)
         forceVectorListView.getItems().remove(selectedVisualVector);
+        updateForceVectorOrders();
     }
 
     @FXML
@@ -166,11 +202,9 @@ public class CalculatorController implements Initializable {
         if (darkModeToggleCheckBox.isSelected()) {
             if (!root.getStylesheets().contains(getClass().getResource("/dark-theme.css").toExternalForm())) {
                 root.getStylesheets().add(getClass().getResource("/dark-theme.css").toExternalForm());
-                hoverDetailsController.setDarkMode(true);
             }
         } else {
             root.getStylesheets().remove(getClass().getResource("/dark-theme.css").toExternalForm());
-            hoverDetailsController.setDarkMode(false);
         }
         if (hoverDetailsController != null) {
             hoverDetailsController.setDarkMode(darkModeToggleCheckBox.isSelected());
@@ -196,12 +230,5 @@ public class CalculatorController implements Initializable {
 //        alert.setGraphic(icon);
         alert.setContentText("temp");
         alert.showAndWait();
-    }
-
-    public void setHoverDetailsController(VectorHoverDetailsController hoverDetailsController) {
-        this.hoverDetailsController = hoverDetailsController;
-        if (this.hoverDetailsController != null && darkModeToggleCheckBox != null) {
-            this.hoverDetailsController.setDarkMode(darkModeToggleCheckBox.isSelected());
-        }
     }
 }

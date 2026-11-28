@@ -8,6 +8,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
+import lombok.Getter;
 import org.joml.Random;
 import org.joml.Vector2d;
 
@@ -17,47 +18,62 @@ import java.util.List;
 import java.util.UUID;
 
 public class FreeBodyDiagram {
-
     private static Pane output;
     public static ObservableList<Pane> arrowNodes = FXCollections.observableList(new ArrayList<>());
 
-    private static Arrow netAccelerationArrow;
-    private static Arrow netForceArrow;
+    @Getter private static double newtonPixelRatio;
+
+    private static VisualVector netAccelerationVisualVector;
+    private static VisualVector netForceVisualVector;
+
+    @Getter private static VisualVector componentVectorX;
+    @Getter private static VisualVector componentVectorY;
 
     public static void initialize() throws IOException {
         output = App.calculatorController.getOutput();
-        output.setOnMouseClicked(e -> System.out.println("Hit: " + e.getPickResult().getIntersectedNode()));
-        netAccelerationArrow = loadArrow(Color.DARKRED);
-        netForceArrow = loadArrow(Color.DARKBLUE);
+
+        netAccelerationVisualVector = new VisualVector(VectorType.NET_ACCELERATION, Color.ORANGE);
+        netForceVisualVector = new VisualVector(VectorType.NET_FORCE, Color.GREEN);
+
+        componentVectorX = new VisualVector(VectorType.FORCE, Color.RED);
+        componentVectorY = new VisualVector(VectorType.FORCE, Color.BLUE);
+
+        componentVectorX.getArrowRoot().setOpacity(0.5);
+        componentVectorY.getArrowRoot().setOpacity(0.5);
+        componentVectorX.getArrowRoot().setMouseTransparent(true);
+        componentVectorY.getArrowRoot().setMouseTransparent(true);
     }
 
-    private static Arrow loadArrow(Color color) throws IOException {
-        FXMLLoader loader = App.getFXMLLoader("arrow");
-        loader.load();
+    public static void renderArrow(VisualVector visualVector) {
+        List<Vector2d> forceVectors = FreeBodyLogic.getTotalForceVectors();
+        newtonPixelRatio = Calculator.calculateNewtonToPixelRatio(forceVectors);
 
-        Arrow arrowController = loader.getController();
-        arrowController.setColor(color);
-        arrowController.getArrowPane().setPickOnBounds(false);
+        if (newtonPixelRatio <= 0 || (visualVector.getVectorType() == VectorType.NET_ACCELERATION && FreeBodyLogic.getMass() <= 0)) {
+            output.getChildren().remove(visualVector.getArrowRoot());
+            return;
+        }
 
-        return arrowController;
-    }
+        Vector2d pixelVector = Calculator.convertToPixelLength(newtonPixelRatio, visualVector.getVector());
+        if (visualVector.getVectorType() == VectorType.NET_ACCELERATION) {
+            pixelVector.mul(FreeBodyLogic.getMass() * Config.RENDERED_ACCELERATION_VECTOR_RATIO);
+        }
 
-    private static void renderArrow(Arrow arrowController, Vector2d pixelVector) {
-        if (pixelVector == null) {
+        if (pixelVector.length() <= 0) {
+            output.getChildren().remove(visualVector.getArrowRoot());
             return;
         }
 
         final double START_X = output.getLayoutX() + output.getWidth() / 2;
         final double START_Y = output.getLayoutY() + output.getHeight() / 2;
 
-        arrowController.setPoints(
+        visualVector.getArrowController().setPoints(
                 START_X,
                 START_X - pixelVector.x(),
                 START_Y,
                 START_Y - pixelVector.y()
         );
 
-        Pane arrowNode = arrowController.getArrowPane();
+        Pane arrowNode = visualVector.getArrowRoot();
         arrowNodes.add(arrowNode);
         output.getChildren().add(arrowNode);
     }
@@ -86,22 +102,32 @@ public class FreeBodyDiagram {
                 continue;
             }
 
-            Vector2d forceVector = visualVector.getVector();
-            Vector2d pixelForceVector = Calculator.convertToPixelLength(newtonPixelRatio, forceVector);
-
-            renderArrow(visualVector.getArrowController(), pixelForceVector);
+            renderArrow(visualVector);
         }
 
-        // Make net force vector arrow
+        // Sync net force & net acceleration visual vectors with FreeBodyLogic
+        updateNetVectors();
+
+        // Render net force visual vector
         Vector2d pixelNetForceVector = Calculator.convertToPixelLength(newtonPixelRatio, netForceVector);
-        renderArrow(netForceArrow, pixelNetForceVector);
+        renderArrow(netForceVisualVector);
 
-        // Make acceleration vector arrow
-        Vector2d unitVector = pixelNetForceVector.normalize();
-        Vector2d pixelNetAcceleration = unitVector.mul(200);
-        if (CalculatorController.isSelected) {
-            renderArrow(netAccelerationArrow, pixelNetAcceleration);
+        // Render net acceleration visual vector
+        if (CalculatorController.netAccelerationIsSelected) {
+            renderArrow(netAccelerationVisualVector);
         }
+    }
+
+    /**
+     * Updates and syncs the inner physics vectors of netForceVisualVector and netAccelerationVisualVector
+     * with FreeBodyLogic's current netForceVector and netAccelerationVector.
+     */
+    public static void updateNetVectors() {
+        Vector2d netForce = FreeBodyLogic.getNetForceVector();
+        Vector2d netAccel = FreeBodyLogic.getNetAccelerationVector();
+
+        netForceVisualVector.setVector(netForce != null ? netForce : new Vector2d());
+        netAccelerationVisualVector.setVector(netAccel != null ? netAccel : new Vector2d());
     }
 
     public static void resetDiagram() {
@@ -110,5 +136,6 @@ public class FreeBodyDiagram {
         }
 
         arrowNodes.clear();
+        updateNetVectors();
     }
 }
