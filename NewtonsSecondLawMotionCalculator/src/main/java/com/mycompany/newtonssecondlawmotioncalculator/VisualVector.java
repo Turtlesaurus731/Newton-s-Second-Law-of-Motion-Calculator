@@ -168,6 +168,12 @@ public class VisualVector {
             FreeBodyDiagram.renderArrow(componentX);
             FreeBodyDiagram.renderArrow(componentY);
 
+            // update hover card info
+            CalculatorController calculatorController = App.getCalculatorController();
+            if (calculatorController != null && calculatorController.getHoverDetailsController() != null) {
+                calculatorController.getHoverDetailsController().updateDetails(this);
+            }
+
             infoBox.autosize();
 
             // Pulse animation start & shadow effect
