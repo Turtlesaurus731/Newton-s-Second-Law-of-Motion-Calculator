@@ -31,6 +31,41 @@ public class CalculatorTest {
         assertEquals(expected.x, actual.x);
         assertEquals(expected.y, actual.y);
     }
+
+    @Test
+    @DisplayName("testing calculateNetForceVector with 2 <0,0> vectors")
+    void testCalculateNetForceVector2() {
+        Vector2d actual = Calculator.calculateNetForceVector(Arrays.asList(
+                new Vector2d(0, 0),
+                new Vector2d(-0, -0)));
+        Vector2d expected = new Vector2d(0, 0);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetForceVector with only 1 vector")
+    void testCalculateNetForceVector3() {
+        Vector2d actual = Calculator.calculateNetForceVector(Arrays.asList(
+                new Vector2d(50, -50)));
+        Vector2d expected = new Vector2d(50, -50);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetForceVector with large/small numbers")
+    void testCalculateNetForceVector4() {
+        Vector2d actual = Calculator.calculateNetForceVector(Arrays.asList(
+                new Vector2d(Integer.MIN_VALUE, Integer.MAX_VALUE)));
+        Vector2d expected = new Vector2d(Integer.MIN_VALUE, Integer.MAX_VALUE);
+
+        assertEquals(expected.x, actual.x, 0.01);
+        assertEquals(expected.y, actual.y, 0.01);
+    }
+
     @Test
     @DisplayName("testing calculateNetAccelerationVector")
     void testCalculateNetAccelerationVector() {
