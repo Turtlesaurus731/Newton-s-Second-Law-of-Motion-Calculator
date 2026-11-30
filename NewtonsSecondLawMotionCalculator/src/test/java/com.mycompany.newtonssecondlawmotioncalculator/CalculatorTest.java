@@ -31,4 +31,23 @@ public class CalculatorTest {
         assertEquals(expected.x, actual.x);
         assertEquals(expected.y, actual.y);
     }
+    @Test
+    @DisplayName("testing calculateNetAccelerationVector")
+    void testCalculateNetAccelerationVector() {
+        Vector2d actual = Calculator.calculateNetAccelerationVector(new Vector2d(10, -20), 2);
+        Vector2d expected = new Vector2d(5, -10);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing convertToPixelLength")
+    void testConvertToPixelLength() {
+        Vector2d actual = Calculator.convertToPixelLength(2.5, new Vector2d(4, -8));
+        Vector2d expected = new Vector2d(10, -20);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
 }
