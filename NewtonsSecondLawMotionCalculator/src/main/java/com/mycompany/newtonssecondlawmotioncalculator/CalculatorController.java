@@ -234,7 +234,7 @@ public class CalculatorController implements Initializable {
         }
 
 //        alert.setGraphic(icon);
-        alert.setContentText("temp");
+        alert.setContentText("This is the information about the project, press show details to see how every ui works");
         alert.showAndWait();
     }
 
