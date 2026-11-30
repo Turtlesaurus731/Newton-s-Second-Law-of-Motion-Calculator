@@ -1,4 +1,12 @@
-.hover-root {
+/*.hover-root { (Reverting bugFix because hover card blocks 2 much)
+    -fx-background-color: #f4f6fa;
+    -fx-background-radius: 14px;
+    -fx-border-color: #c5ccd8;
+    -fx-border-width: 3px;
+    -fx-border-radius: 14px;
+}*/
+
+.root {
     -fx-background-color: #f4f6fa;
     -fx-background-radius: 14px;
     -fx-border-color: #c5ccd8;

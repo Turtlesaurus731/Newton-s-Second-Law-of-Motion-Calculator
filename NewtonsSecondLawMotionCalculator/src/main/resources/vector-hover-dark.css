@@ -1,4 +1,12 @@
-.hover-root {
+/*.hover-root {
+    -fx-background-color: #121829;
+    -fx-background-radius: 14px;
+    -fx-border-color: #4e5157;
+    -fx-border-width: 3px;
+    -fx-border-radius: 14px;
+}*/
+
+.root {
     -fx-background-color: #121829;
     -fx-background-radius: 14px;
     -fx-border-color: #4e5157;

@@ -187,6 +187,12 @@ public class CalculatorController implements Initializable {
 
     @FXML
     private void onActionResetButton(ActionEvent actionEvent) {
+        for (VisualVector item : forceVectorListView.getItems()) {
+            if (item != null) {
+                item.setOrder(0);
+            }
+        }
+
         FreeBodyLogic.reset();
         forceVectorListView.getItems().clear();
         FreeBodyDiagram.resetDiagram();
@@ -230,5 +236,15 @@ public class CalculatorController implements Initializable {
 //        alert.setGraphic(icon);
         alert.setContentText("temp");
         alert.showAndWait();
+    }
+
+    private void updateForceVectorOrders() {
+        var forceVectors = forceVectorListView.getItems();
+        for (int i = 0; i < forceVectors.size(); i++) {
+            VisualVector visualVector = forceVectors.get(i);
+            if (visualVector != null) {
+                visualVector.setOrder(i + 1);
+            }
+        }
     }
 }

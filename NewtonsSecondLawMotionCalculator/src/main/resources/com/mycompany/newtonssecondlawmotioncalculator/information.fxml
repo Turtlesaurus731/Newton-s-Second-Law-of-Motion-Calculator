@@ -50,7 +50,7 @@
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </Label>
-                  <Label text="Whenever you add a force vector, mass and or toggle on the &#10;Acceleration, The resulting vectors should apear here on screen. &#10;You can also hover over and press any vector in the section 4 to &#10;have its details be displayed" />
+                  <Label text="Whenever you add a force vector, mass and or toggle on the &#10;Acceleration, The resulting vectors should apear here on screen. &#10;You can also hover over and press any vector in the section 4 to &#10;have its details be displayed. Furthermore, the vectors are colour&#10;coded to help distinguish them.&#10;Orange is net acceleration&#10;Green is net force&#10;Blue and red are force components&#10;Black is your standard force vector" />
                   <Label style="-fx-text-fill: #40c628;" text="5. Personalization">
                      <font>
                         <Font name="System Bold" size="12.0" />

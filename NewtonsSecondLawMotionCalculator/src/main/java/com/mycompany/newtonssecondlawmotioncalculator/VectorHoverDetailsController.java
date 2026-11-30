@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import org.joml.Vector2d;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -57,5 +58,43 @@ public class VectorHoverDetailsController implements Initializable {
             rootHoverDetails.getStylesheets().add(light);
         }
         rootHoverDetails.applyCss();
+    }
+
+    /**
+     * Updates all labels on the hover card with data from the hovered vector.
+     * @param visualVector The vector currently being hovered over with the users cursor
+     */
+    public void updateDetails(VisualVector visualVector) {
+        if (visualVector == null) {
+            System.out.println("visual vector is null");
+            return;
+        }
+
+        Vector2d vector2d = visualVector.getVector();
+        double x = vector2d.x();
+        double y = vector2d.y();
+        double magnitude = vector2d.length();
+
+        // if not null put vector type as title, otherwise put placeholder text
+        String title = visualVector.getVector()
+                != null ? visualVector.getVectorType().getName() : "Undetermined Vector Type";
+
+        vectorTitleLabel.setText(title);
+        vectorComponentsLabel.setText(String.format("Vector Components: <%.2f, %.2f>", x, y));
+        vectorMagnitudeLabel.setText(String.format("Vector Magnitude: %.2f", magnitude));
+
+        if (magnitude == 0.0) {
+            vectorAngleLabel.setText("Vector Angle: undefined");
+        } else {
+            double angleInDegrees = Math.toDegrees(Math.atan2(y, x));
+            vectorAngleLabel.setText(String.format("Vector Angle: %.2f", angleInDegrees));
+        }
+
+        // if it's a force vector, we get the order
+        if (visualVector.getVectorType() == VectorType.FORCE && visualVector.getOrder() > 0) {
+            vectorORderInListLabel.setText("Order in Force Vector list: " + visualVector.getOrder());
+        } else {
+            vectorORderInListLabel.setText("Order in Force Vector list: N/A");
+        }
     }
 }
