@@ -1,7 +1,11 @@
 package com.mycompany.newtonssecondlawmotioncalculator;
-import org.junit.jupiter.api.Assertions;
+import org.joml.Vector2d;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import java.util.Arrays;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
 public class CalculatorTest {
@@ -12,6 +16,73 @@ public class CalculatorTest {
         int expected = 1;
         int actual = 1;
 
-        Assertions.assertEquals(expected, actual);
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetForceVector")
+    void testCalculateNetForceVector() {
+        Vector2d actual = Calculator.calculateNetForceVector(Arrays.asList(
+                new Vector2d(1, 2),
+                new Vector2d(3, -4),
+                new Vector2d(-0.5, 6)));
+        Vector2d expected = new Vector2d(3.5, 4.0);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetForceVector with 2 <0,0> vectors")
+    void testCalculateNetForceVector2() {
+        Vector2d actual = Calculator.calculateNetForceVector(Arrays.asList(
+                new Vector2d(0, 0),
+                new Vector2d(-0, -0)));
+        Vector2d expected = new Vector2d(0, 0);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetForceVector with only 1 vector")
+    void testCalculateNetForceVector3() {
+        Vector2d actual = Calculator.calculateNetForceVector(Arrays.asList(
+                new Vector2d(50, -50)));
+        Vector2d expected = new Vector2d(50, -50);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetForceVector with large/small numbers")
+    void testCalculateNetForceVector4() {
+        Vector2d actual = Calculator.calculateNetForceVector(Arrays.asList(
+                new Vector2d(Integer.MIN_VALUE, Integer.MAX_VALUE)));
+        Vector2d expected = new Vector2d(Integer.MIN_VALUE, Integer.MAX_VALUE);
+
+        assertEquals(expected.x, actual.x, 0.01);
+        assertEquals(expected.y, actual.y, 0.01);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetAccelerationVector")
+    void testCalculateNetAccelerationVector() {
+        Vector2d actual = Calculator.calculateNetAccelerationVector(new Vector2d(10, -20), 2);
+        Vector2d expected = new Vector2d(5, -10);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing convertToPixelLength")
+    void testConvertToPixelLength() {
+        Vector2d actual = Calculator.convertToPixelLength(2.5, new Vector2d(4, -8));
+        Vector2d expected = new Vector2d(10, -20);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
     }
 }
