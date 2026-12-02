@@ -105,28 +105,14 @@ public class VectorHoverDetailsController implements Initializable {
         double y = vector2d.y();
         double magnitude = vector2d.length();
 
-        System.out.printf("Vector Type: %s\n", visualVector.getVectorType().getName());
-        System.out.printf("Order: %d\n", visualVector.getOrder());
-        System.out.println(visualVector.getVector());
-
         // if not null put vector type as title, otherwise put placeholder text
         String title =  visualVector.getVectorType().getName();
         String vectorComponents = String.format("Vector Components: <%.2f, %.2f>", x, y);
         String vectorMagnitude = String.format("Vector Magnitude: %.2f", magnitude);
 
-        System.out.println(title);
-        System.out.println(vectorComponents);
-        System.out.println(vectorMagnitude);
-
         vectorTitleLabel.setText(title);
         vectorComponentsLabel.setText(String.format("Vector Components: <%.2f, %.2f>", x, y));
         vectorMagnitudeLabel.setText(String.format("Vector Magnitude: %.2f", magnitude));
-
-        System.out.println("// LABEL TEXT //");
-        System.out.println(vectorTitleLabel.getText());
-        System.out.println(vectorComponentsLabel.getText());
-        System.out.println(vectorMagnitudeLabel.getText());
-
 
         if (magnitude == 0.0) {
             vectorAngleLabel.setText("Vector Angle: undefined");
