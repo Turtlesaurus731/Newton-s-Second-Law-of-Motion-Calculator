@@ -3,6 +3,7 @@ package com.mycompany.newtonssecondlawmotioncalculator;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import org.joml.Vector2d;
 
@@ -61,10 +62,39 @@ public class VectorHoverDetailsController implements Initializable {
     }
 
     /**
+     * Shows the hover details in the calculator controller and updates its labels
+     * @param visualVector The vector being hovered over.
+     */
+    public void show(VisualVector visualVector) {
+        CalculatorController calculatorController = App.getCalculatorController();
+        HBox calculatorControllerRoot = calculatorController.getRoot();
+
+        // Update hover details visuals
+        setDarkMode(calculatorController.getDarkModeToggleCheckBox().isSelected());
+        updateDetails(visualVector);
+        rootHoverDetails.autosize();
+
+        // Add to calculator controller root
+        if (!calculatorControllerRoot.getChildren().contains(this.rootHoverDetails)) {
+            calculatorController.getRoot().getChildren().add(this.rootHoverDetails);
+        }
+    }
+
+    /**
+     * Hides the hover details by removing it from the calculator controller root's children
+     */
+    public void hide() {
+        CalculatorController calculatorController = App.getCalculatorController();
+        HBox calculatorControllerRoot = calculatorController.getRoot();
+
+        calculatorControllerRoot.getChildren().remove(this.rootHoverDetails);
+    }
+
+    /**
      * Updates all labels on the hover card with data from the hovered vector.
      * @param visualVector The vector currently being hovered over with the users cursor
      */
-    public void updateDetails(VisualVector visualVector) {
+    private void updateDetails(VisualVector visualVector) {
         if (visualVector == null) {
             System.out.println("visual vector is null");
             return;
@@ -76,8 +106,9 @@ public class VectorHoverDetailsController implements Initializable {
         double magnitude = vector2d.length();
 
         // if not null put vector type as title, otherwise put placeholder text
-        String title = visualVector.getVector()
-                != null ? visualVector.getVectorType().getName() : "Undetermined Vector Type";
+        String title =  visualVector.getVectorType().getName();
+        String vectorComponents = String.format("Vector Components: <%.2f, %.2f>", x, y);
+        String vectorMagnitude = String.format("Vector Magnitude: %.2f", magnitude);
 
         vectorTitleLabel.setText(title);
         vectorComponentsLabel.setText(String.format("Vector Components: <%.2f, %.2f>", x, y));
