@@ -14,13 +14,13 @@
 <?import javafx.scene.shape.Polygon?>
 <?import javafx.scene.text.Font?>
 
-<HBox fx:id="root" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" spacing="10.0" stylesheets="@../../../dark-theme.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.newtonssecondlawmotioncalculator.CalculatorController">
+<HBox fx:id="root" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" spacing="10.0" stylesheets="@../../../dark-theme.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.newtonssecondlawmotioncalculator.CalculatorController">
    <children>
       <StackPane alignment="CENTER_RIGHT" nodeOrientation="RIGHT_TO_LEFT" style="-fx-background-color: #ffffff;">
          <children>
             <Pane fx:id="output" prefHeight="500.0" prefWidth="500.0" style="-fx-background-color: #ffffff;">
                <children>
-                  <Line endX="250.0" endY="-7.0" startX="250.0" startY="500.0" />
+                  <Line endX="250.0" startX="250.0" startY="500.0" />
                   <Line endY="250.0" startX="508.0" startY="250.0" />
                   <Polygon layoutX="250.0" layoutY="58.0" points="-9.0, -36.0, 9.0, -36.0, 0.0, -60.0" stroke="BLACK" strokeType="INSIDE" />
                   <Polygon layoutX="8.0" layoutY="298.0" points="-9.0, -36.0, 9.0, -36.0, 0.0, -60.0" rotate="270.0" stroke="BLACK" strokeType="INSIDE" />

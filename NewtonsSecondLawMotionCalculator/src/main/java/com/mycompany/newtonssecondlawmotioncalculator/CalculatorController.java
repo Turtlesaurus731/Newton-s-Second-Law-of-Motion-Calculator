@@ -55,6 +55,10 @@ public class CalculatorController implements Initializable {
     private CheckBox netAccelerationCheckBox;
     @FXML
     private Button infoButton;
+    @FXML
+    private Button exportBtn;
+    @FXML
+    private Button importBtn;
 
     //Temporary before enzo fix on his end
     @FXML
