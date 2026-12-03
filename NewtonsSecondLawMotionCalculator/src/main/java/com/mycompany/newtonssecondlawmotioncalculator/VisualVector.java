@@ -11,6 +11,7 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ListView;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.input.MouseEvent;
@@ -27,6 +28,7 @@ import lombok.Setter;
 import org.joml.Vector2d;
 
 import java.io.IOException;
+import java.util.Map;
 import java.util.UUID;
 import java.util.Vector;
 
@@ -46,12 +48,22 @@ public class VisualVector {
     private Timeline hoverPulseAnimation;
     private final Scale arrowHeadScale = new Scale(1, 1);
 
-    public VisualVector(String uuid, Vector2d vector, VectorType vectorType, Color color) throws IOException {
+    public VisualVector(String uuid, Vector2d vector, VectorType vectorType) throws IOException {
         this.uuid = uuid;
         this.vector = vector;
         this.vectorType = vectorType;
-        this.color = color;
 
+        initializeColor();
+        initializeArrow();
+        initializeHovering();
+    }
+
+    public VisualVector(VectorType vectorType) throws IOException {
+        this.uuid = UUID.randomUUID().toString();
+        this.vector = new Vector2d();
+        this.vectorType = vectorType;
+
+        initializeColor();
         initializeArrow();
         initializeHovering();
     }
@@ -60,6 +72,8 @@ public class VisualVector {
         this.uuid = UUID.randomUUID().toString();
         this.vector = new Vector2d();
         this.vectorType = vectorType;
+
+        // Overrides the color initialization if given a specific one
         this.color = color;
 
         initializeArrow();
@@ -214,6 +228,29 @@ public class VisualVector {
 
         hoverDetailsRoot.setLayoutX(mousePosX - boundsX / 2);
         hoverDetailsRoot.setLayoutY(mousePosY - boundsY + 35);
+    }
+
+    /**
+     * Initializes the visual vector's color, and updates it in the future
+     * according to which theme is currently set & vector type.
+     */
+    private void initializeColor() {
+        CheckBox darkModeToggleCheckBox = App.getCalculatorController().getDarkModeToggleCheckBox();
+
+        updateColor(darkModeToggleCheckBox.isSelected());
+
+        darkModeToggleCheckBox.selectedProperty().addListener(ov -> {
+            updateColor(darkModeToggleCheckBox.isSelected());
+        });
+    }
+
+    /**
+     * Updates the color according to the corresponding color set (Dark/Light)
+     * @param isDarkMode Whether the application is in dark mode or not
+     */
+    private void updateColor(boolean isDarkMode) {
+        Map<VectorType, Color> vectorTypeColorMap = Config.vectorTypeToColor.get(isDarkMode);
+        color = vectorTypeColorMap.get(vectorType);
     }
 
     /**
