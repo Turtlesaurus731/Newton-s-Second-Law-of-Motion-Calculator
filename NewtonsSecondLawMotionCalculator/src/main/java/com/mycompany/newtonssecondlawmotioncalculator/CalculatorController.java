@@ -20,6 +20,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.event.ActionEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Shape;
 import javafx.util.converter.DoubleStringConverter;
@@ -65,14 +66,26 @@ public class CalculatorController implements Initializable {
 
     public static boolean netAccelerationIsSelected;
 
-    @Setter
-    private VectorHoverDetailsController hoverDetailsController;
+    @Getter private VBox hoverDetailsRoot;
+    @Getter private VectorHoverDetailsController hoverDetailsController;
 
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        // Initialize hover details
+        FXMLLoader hoverDetailsLoader = App.getFXMLLoader("vector_hover_details");
+
+        try {
+            hoverDetailsRoot = hoverDetailsLoader.load();
+            hoverDetailsController = hoverDetailsLoader.getController();
+            hoverDetailsRoot.setManaged(false);
+            hoverDetailsRoot.setMouseTransparent(true);
+        } catch(Exception e) {
+            // ignored
+        }
+
         // Detect changes in list view and re-render diagram
         forceVectorListView.getItems().addListener((ListChangeListener<? super VisualVector>) change -> {
             try {
@@ -110,6 +123,7 @@ public class CalculatorController implements Initializable {
             return null;
         };
 
+        // Set text formatters
         xForceVectorTextField.setTextFormatter(new TextFormatter<Double>(new DoubleStringConverter(), null, vectorFilter));
         yForceVectorTextField.setTextFormatter(new TextFormatter<Double>(new DoubleStringConverter(), null, vectorFilter));
         massTextField.setTextFormatter(new TextFormatter<Double>(new DoubleStringConverter(), null, massFilter));
@@ -142,8 +156,6 @@ public class CalculatorController implements Initializable {
                //ignore
             }
         });
-
-
     }
 
     @FXML

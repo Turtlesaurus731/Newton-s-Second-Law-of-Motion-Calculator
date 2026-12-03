@@ -42,7 +42,6 @@ public class VisualVector {
     private Polygon arrowHead;
     private Color color;
     private BooleanProperty hovering = new SimpleBooleanProperty(false);
-    private VBox infoBox = null;
     @Setter private int order;
     private Timeline hoverPulseAnimation;
     private final Scale arrowHeadScale = new Scale(1, 1);
@@ -127,70 +126,40 @@ public class VisualVector {
      */
     private void handleOnMouseEnter(MouseEvent event) {
         hovering.set(true);
+        
+        CalculatorController calculatorController = App.getCalculatorController();
+        VectorHoverDetailsController hoverDetailsController = calculatorController.getHoverDetailsController();
 
-        try {
-            // If we don't have a hover info box yet, we create it
-            if (infoBox == null) {
-                FXMLLoader hoverLoader = App.getFXMLLoader("vector_hover_details");
-                infoBox = hoverLoader.load();
-
-                VectorHoverDetailsController hoverDetailsController = hoverLoader.getController();
-                CalculatorController calculatorController = App.getCalculatorController();
-                if (calculatorController != null && hoverDetailsController != null) {
-                    calculatorController.setHoverDetailsController(hoverDetailsController);
-                    hoverDetailsController.setDarkMode(calculatorController.getDarkModeToggleCheckBox().isSelected());
-                }
-
-                // Prevents HBox from overriding layoutX/layoutY
-                infoBox.setManaged(false);
-                
-                // Prevents popup from blocking cursor and flickering
-                infoBox.setMouseTransparent(true);
-            }
-            
-            HBox calculatorRoot = App.getCalculatorController().getRoot();
-            
-            // Checks before adding a duplicate
-            if (!calculatorRoot.getChildren().contains(infoBox)) {
-                calculatorRoot.getChildren().add(infoBox);
-            }
-
-            // Sets the component vectors
-            VisualVector componentX = FreeBodyDiagram.getComponentVectorX();
-            VisualVector componentY = FreeBodyDiagram.getComponentVectorY();
-
-            componentX.setVectorType(vectorType);
-            componentY.setVectorType(vectorType);
-
-            componentX.setVector(new Vector2d(vector.x(), 0));
-            componentY.setVector(new Vector2d(0, vector.y()));
-
-            FreeBodyDiagram.renderArrow(componentX);
-            FreeBodyDiagram.renderArrow(componentY);
-
-            // update hover card info
-            CalculatorController calculatorController = App.getCalculatorController();
-            if (calculatorController != null && calculatorController.getHoverDetailsController() != null) {
-                calculatorController.getHoverDetailsController().updateDetails(this);
-            }
-
-            infoBox.autosize();
-
-            // Pulse animation start & shadow effect
-            arrowLine.setStrokeWidth(5.0);
-            arrowHeadScale.setX(1);
-            arrowHeadScale.setY(1);
-            arrowHeadScale.setPivotX(arrowLine.getEndX());
-            arrowHeadScale.setPivotY(arrowLine.getEndY());
-            arrowHead.getTransforms().setAll(arrowHeadScale);
-            hoverPulseAnimation.playFromStart();
-
-            arrowRoot.setEffect(new DropShadow(12, Color.BLACK));
-
-            updateInfoPosition(event);
-        } catch (Exception e) {
-            e.printStackTrace();
+        // Update the hover box
+        if (hoverDetailsController != null) {
+           hoverDetailsController.show(this);
         }
+
+        // Sets the component vectors
+        VisualVector componentX = FreeBodyDiagram.getComponentVectorX();
+        VisualVector componentY = FreeBodyDiagram.getComponentVectorY();
+
+        componentX.setVectorType(vectorType);
+        componentY.setVectorType(vectorType);
+
+        componentX.setVector(new Vector2d(vector.x(), 0));
+        componentY.setVector(new Vector2d(0, vector.y()));
+
+        FreeBodyDiagram.renderArrow(componentX);
+        FreeBodyDiagram.renderArrow(componentY);
+
+        // Pulse animation start & shadow effect
+        arrowLine.setStrokeWidth(5.0);
+        arrowHeadScale.setX(1);
+        arrowHeadScale.setY(1);
+        arrowHeadScale.setPivotX(arrowLine.getEndX());
+        arrowHeadScale.setPivotY(arrowLine.getEndY());
+        arrowHead.getTransforms().setAll(arrowHeadScale);
+        hoverPulseAnimation.playFromStart();
+
+        arrowRoot.setEffect(new DropShadow(12, Color.BLACK));
+
+        updateInfoPosition(event);
     }
 
     /**
@@ -200,10 +169,8 @@ public class VisualVector {
     private void handleOnMouseExit(MouseEvent event) {
         hovering.set(false);
 
-        // Remove hover info box from app root
-        if (infoBox != null) {
-            App.getCalculatorController().getRoot().getChildren().remove(infoBox);
-        }
+        CalculatorController calculatorController = App.getCalculatorController();
+        VectorHoverDetailsController hoverDetailsController = calculatorController.getHoverDetailsController();
 
         // Hide the component vectors
         VisualVector componentX = FreeBodyDiagram.getComponentVectorX();
@@ -223,6 +190,8 @@ public class VisualVector {
         arrowHead.getTransforms().remove(arrowHeadScale);
 
         arrowRoot.setEffect(null);
+
+        hoverDetailsController.hide();
     }
 
     /**
@@ -230,17 +199,21 @@ public class VisualVector {
      * @param event The mouse event
      */
     private void updateInfoPosition(MouseEvent event) {
-        if (!hovering.get() || infoBox == null) {
+        CalculatorController calculatorController = App.getCalculatorController();
+        VBox hoverDetailsRoot = calculatorController.getHoverDetailsRoot();
+
+        if (!hovering.get() || calculatorController.getHoverDetailsRoot() == null) {
             return;
         }
+
         double mousePosX = event.getSceneX();
         double mousePosY = event.getSceneY();
 
-        double boundsX = infoBox.getWidth();
-        double boundsY = infoBox.getHeight();
+        double boundsX = hoverDetailsRoot.getWidth();
+        double boundsY = hoverDetailsRoot.getHeight();
 
-        infoBox.setLayoutX(mousePosX - boundsX / 2);
-        infoBox.setLayoutY(mousePosY - boundsY + 35);
+        hoverDetailsRoot.setLayoutX(mousePosX - boundsX / 2);
+        hoverDetailsRoot.setLayoutY(mousePosY - boundsY + 35);
     }
 
     /**
