@@ -21,11 +21,8 @@ import javafx.scene.layout.HBox;
 import javafx.event.ActionEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Shape;
 import javafx.util.converter.DoubleStringConverter;
 import lombok.Getter;
-import lombok.Setter;
 import org.joml.Vector2d;
 
 /**
@@ -63,8 +60,7 @@ public class CalculatorController implements Initializable {
     @FXML
     @Getter private CheckBox darkModeToggleCheckBox;
 
-
-    public static boolean netAccelerationIsSelected;
+    public boolean netAccelerationIsSelected;
 
     @Getter private VBox hoverDetailsRoot;
     @Getter private VectorHoverDetailsController hoverDetailsController;
@@ -169,7 +165,7 @@ public class CalculatorController implements Initializable {
         String uuid = UUID.randomUUID().toString();
         Vector2d vector = new Vector2d(x, y);
 
-        VisualVector visualVector = new VisualVector(uuid, vector, VectorType.FORCE, Color.BLACK);
+        VisualVector visualVector = new VisualVector(uuid, vector, VectorType.FORCE);
 
         FreeBodyLogic.getVisualVectors().put(visualVector.getUuid(), visualVector);
         FreeBodyLogic.setForceVector(uuid, visualVector.getVector());
@@ -199,15 +195,7 @@ public class CalculatorController implements Initializable {
 
     @FXML
     private void onActionResetButton(ActionEvent actionEvent) {
-        for (VisualVector item : forceVectorListView.getItems()) {
-            if (item != null) {
-                item.setOrder(0);
-            }
-        }
-
-        FreeBodyLogic.reset();
-        forceVectorListView.getItems().clear();
-        FreeBodyDiagram.resetDiagram();
+        reset();
     }
 
     @FXML
@@ -250,7 +238,25 @@ public class CalculatorController implements Initializable {
         alert.showAndWait();
     }
 
-    private void updateForceVectorOrders() {
+    /**
+     * Resets the calculator controller's diagram and calculations
+     */
+    public void reset() {
+        for (VisualVector item : forceVectorListView.getItems()) {
+            if (item != null) {
+                item.setOrder(0);
+            }
+        }
+
+        FreeBodyLogic.reset();
+        forceVectorListView.getItems().clear();
+        FreeBodyDiagram.resetDiagram();
+    }
+
+    /**
+     * Updates the visual vectors' order fields according to list view
+     */
+    public void updateForceVectorOrders() {
         var forceVectors = forceVectorListView.getItems();
         for (int i = 0; i < forceVectors.size(); i++) {
             VisualVector visualVector = forceVectors.get(i);

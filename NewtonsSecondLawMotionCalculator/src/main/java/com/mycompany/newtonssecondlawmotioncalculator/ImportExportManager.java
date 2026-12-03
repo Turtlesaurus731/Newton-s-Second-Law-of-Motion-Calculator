@@ -1,5 +1,7 @@
 package com.mycompany.newtonssecondlawmotioncalculator;
 
+import javafx.collections.ObservableList;
+import javafx.scene.control.ListView;
 import javafx.stage.FileChooser;
 import org.joml.Vector2d;
 
@@ -7,22 +9,33 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class ImportExportManager {
-    public static void importFile() throws FileNotFoundException {
+    private static CalculatorController calculatorController;
+
+    /**
+     * Initializes the ImportExportManager &
+     * cache the CalculatorController reference
+     */
+    public static void initialize() {
+        calculatorController = App.getCalculatorController();
+    }
+
+    public static void importFile() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Select a file to import");
-
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Import File", "*.csv"));
 
         File selectedFile = fileChooser.showOpenDialog(App.getStage());
 
+        // Don't do anything if we cant find file
         if (selectedFile == null) {
             return;
         }
+
+        // Reset existing diagram & calculations
+        calculatorController.reset();
 
         try (FileReader fileReader = new FileReader(selectedFile)) {
             BufferedReader bufferedReader = new BufferedReader(fileReader);
@@ -69,11 +82,17 @@ public class ImportExportManager {
         fileSaver.showSaveDialog(App.getStage());
     }
 
+    /**
+     * Creates a StringBuilder object out of the exported vectors
+     * @param lineString The line string as a StringBuilder object
+     * @return The line string with the added vectors string as StringBuilder object
+     */
     private static StringBuilder exportVector(StringBuilder lineString) {
-        List<Vector2d> forceVectorsList = new ArrayList<>(FreeBodyLogic.getForceVectors().values());
+        List<VisualVector> forceVectorsList = calculatorController.getForceVectorListView().getItems();
 
         for (int i = 0; i < forceVectorsList.size(); i++) {
-            Vector2d forceVector = forceVectorsList.get(i);
+            VisualVector forceVisualVector = forceVectorsList.get(i);
+            Vector2d forceVector = forceVisualVector.getVector();
             lineString.append(String.format("%.2f-%.2f", forceVector.x(), forceVector.y()));
 
             if (i != forceVectorsList.size() - 1) {
@@ -84,9 +103,14 @@ public class ImportExportManager {
         return  lineString;
     }
 
+    /**
+     * Creates a StringBuilder object out of the exported options
+     * @param lineString The line string as StringBuilder object
+     * @return The line string with the added options string as a StringBuilder object
+     */
     private static StringBuilder exportOptions(StringBuilder lineString) {
         double mass = FreeBodyLogic.getMass();
-        boolean netAccelerationChecked = CalculatorController.netAccelerationIsSelected;
+        boolean netAccelerationChecked = calculatorController.netAccelerationIsSelected;
 
         lineString.append(String.format("%.2f,", mass));
         lineString.append(netAccelerationChecked);
@@ -94,14 +118,49 @@ public class ImportExportManager {
         return lineString;
     }
 
-
-
     /**
      * Reads the string vector line data
      * @param vectorLineData The vector line data as a string
      */
     private static void readVector(String vectorLineData) {
-        String[] vectorsData = vectorLineData.split(",");
+        CalculatorController calculatorController = App.getCalculatorController();
+        ListView<VisualVector> forceVectorListView = calculatorController.getForceVectorListView();
+
+        String[] vectorsStringData = vectorLineData.split(",");
+
+        // test implementation, will be improved later on
+        for (String vectorStringData : vectorsStringData) {
+            String[] componentsStr = vectorStringData.split(";");
+
+            if (componentsStr.length == 0) {
+                continue;
+            }
+
+            double xComponent = Double.parseDouble(componentsStr[0]);
+            double yComponent = Double.parseDouble(componentsStr[1]);
+
+            Vector2d forceVector = new Vector2d(xComponent, yComponent);
+
+            // Create visual vector
+            try {
+                String uuid = UUID.randomUUID().toString();
+
+                VisualVector forceVisualVector = new VisualVector(
+                        uuid,
+                        forceVector,
+                        VectorType.FORCE
+                );
+
+                FreeBodyLogic.getVisualVectors().put(forceVisualVector.getUuid(), forceVisualVector);
+                FreeBodyLogic.setForceVector(uuid, forceVisualVector.getVector());
+
+                forceVectorListView.getItems().add(forceVisualVector);
+                calculatorController.updateForceVectorOrders();
+            } catch (Exception e) {
+                // Ignored
+            }
+
+        }
     }
 
     /**
@@ -116,7 +175,7 @@ public class ImportExportManager {
         VECTOR(0),
         OPTIONS(1);
 
-        private int lineIdx;
+        private final int lineIdx;
 
         DataType(int lineIdx) {
             this.lineIdx = lineIdx;
