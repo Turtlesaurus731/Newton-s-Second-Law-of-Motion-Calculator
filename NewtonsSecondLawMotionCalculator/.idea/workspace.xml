@@ -6,8 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="f6494bb3-9fec-48f8-aaee-adbd78d98e93" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Config.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Config.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/App.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/CalculatorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/CalculatorController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/FreeBodyDiagram.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/FreeBodyDiagram.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/ImportExportManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/ImportExportManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/VisualVector.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/VisualVector.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -91,7 +94,7 @@
       <workItem from="1795803069169" duration="931000" />
       <workItem from="1795805636384" duration="7056000" />
       <workItem from="1795816728602" duration="205000" />
-      <workItem from="1796314951089" duration="1033000" />
+      <workItem from="1796314951089" duration="3287000" />
     </task>
     <servers />
   </component>
