@@ -18,22 +18,21 @@ import java.util.List;
 import java.util.UUID;
 
 public class FreeBodyDiagram {
+    private static CalculatorController calculatorController;
     private static Pane output;
     public static ObservableList<Pane> arrowNodes = FXCollections.observableList(new ArrayList<>());
-
     @Getter private static double newtonPixelRatio;
-
     private static VisualVector netAccelerationVisualVector;
     private static VisualVector netForceVisualVector;
-
     @Getter private static VisualVector componentVectorX;
     @Getter private static VisualVector componentVectorY;
 
     public static void initialize() throws IOException {
-        output = App.calculatorController.getOutput();
+        calculatorController = App.getCalculatorController();
+        output = calculatorController.getOutput();
 
-        netAccelerationVisualVector = new VisualVector(VectorType.NET_ACCELERATION, Color.ORANGE);
-        netForceVisualVector = new VisualVector(VectorType.NET_FORCE, Color.GREEN);
+        netAccelerationVisualVector = new VisualVector(VectorType.NET_ACCELERATION);
+        netForceVisualVector = new VisualVector(VectorType.NET_FORCE);
 
         componentVectorX = new VisualVector(VectorType.FORCE, Color.RED);
         componentVectorY = new VisualVector(VectorType.FORCE, Color.BLUE);
@@ -113,7 +112,7 @@ public class FreeBodyDiagram {
         renderArrow(netForceVisualVector);
 
         // Render net acceleration visual vector
-        if (CalculatorController.netAccelerationIsSelected) {
+        if (calculatorController.netAccelerationIsSelected) {
             renderArrow(netAccelerationVisualVector);
         }
     }
