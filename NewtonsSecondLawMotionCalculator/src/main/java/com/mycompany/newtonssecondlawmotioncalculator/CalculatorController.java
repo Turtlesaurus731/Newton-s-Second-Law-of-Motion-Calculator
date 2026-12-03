@@ -242,6 +242,16 @@ public class CalculatorController implements Initializable {
         alert.showAndWait();
     }
 
+    @FXML
+    private void onActionImportButton(ActionEvent actionEvent) {
+        ImportExportManager.importFile();
+    }
+
+    @FXML
+    private void onActionExportButton(ActionEvent actionEvent) {
+        ImportExportManager.exportFile();
+    }
+
     /**
      * Resets the calculator controller's diagram and calculations
      */
@@ -252,6 +262,12 @@ public class CalculatorController implements Initializable {
             }
         }
 
+        // Clear text fields
+        xForceVectorTextField.clear();
+        yForceVectorTextField.clear();
+        massTextField.clear();
+
+        // Clear data & calculations
         FreeBodyLogic.reset();
         forceVectorListView.getItems().clear();
         FreeBodyDiagram.resetDiagram();
