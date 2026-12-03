@@ -26,7 +26,9 @@ public class App extends Application {
         Parent root = calculatorFXML.load();
         calculatorController = calculatorFXML.getController();
 
+        // Initializes all the necessary manager classes
         FreeBodyDiagram.initialize();
+        ImportExportManager.initialize();
 
         scene = new Scene(root);
         stage.setTitle("Force Vector Calculator");
