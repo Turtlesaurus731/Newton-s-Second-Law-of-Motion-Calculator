@@ -25,6 +25,8 @@ import javafx.util.converter.DoubleStringConverter;
 import lombok.Getter;
 import org.joml.Vector2d;
 
+import javax.swing.*;
+
 /**
  * FXML Controller class
  *
@@ -59,6 +61,8 @@ public class CalculatorController implements Initializable {
     private Button exportBtn;
     @FXML
     private Button importBtn;
+    @FXML
+    private ComboBox<String> solveForComboBox;
 
     //Temporary before enzo fix on his end
     @FXML
@@ -77,6 +81,9 @@ public class CalculatorController implements Initializable {
         // Initialize hover details
         FXMLLoader hoverDetailsLoader = App.getFXMLLoader("vector_hover_details");
 
+        // Add options to combo box
+        solveForComboBox.getItems().addAll("Net Force", "Net Acceleration");
+        
         try {
             hoverDetailsRoot = hoverDetailsLoader.load();
             hoverDetailsController = hoverDetailsLoader.getController();
@@ -251,7 +258,11 @@ public class CalculatorController implements Initializable {
     private void onActionExportButton(ActionEvent actionEvent) {
         ImportExportManager.exportFile();
     }
-
+  
+    @FXML
+    private void onActionSolveForComboBox(ActionEvent event) {
+    }
+  
     /**
      * Resets the calculator controller's diagram and calculations
      */
@@ -272,11 +283,11 @@ public class CalculatorController implements Initializable {
         forceVectorListView.getItems().clear();
         FreeBodyDiagram.resetDiagram();
     }
-
+    
     /**
      * Updates the visual vectors' order fields according to list view
-     */
-    public void updateForceVectorOrders() {
+     */  
+    private void updateForceVectorOrders() {
         var forceVectors = forceVectorListView.getItems();
         for (int i = 0; i < forceVectors.size(); i++) {
             VisualVector visualVector = forceVectors.get(i);
