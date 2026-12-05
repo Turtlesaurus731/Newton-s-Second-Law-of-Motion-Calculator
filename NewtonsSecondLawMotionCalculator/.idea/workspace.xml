@@ -7,7 +7,10 @@
     <list default="true" id="f6494bb3-9fec-48f8-aaee-adbd78d98e93" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/App.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/com/mycompany/newtonssecondlawmotioncalculator/calculator.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/mycompany/newtonssecondlawmotioncalculator/calculator.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/CalculatorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/CalculatorController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/FreeBodyDiagram.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/FreeBodyDiagram.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/ImportExportManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/ImportExportManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/VisualVector.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/VisualVector.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,7 +37,7 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/Turtlesaurus731/Newton-s-Second-Law-of-Motion-Calculator.git&quot;,
-    &quot;accountId&quot;: &quot;091bf61f-3d88-4df6-aadd-ff1e9b95a915&quot;
+    &quot;accountId&quot;: &quot;976ea8d1-980e-4927-82db-0c7dc8111f46&quot;
   }
 }</component>
   <component name="ProjectColorInfo">{
@@ -51,8 +54,10 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "#17 on UI",
-    "kotlin-language-version-configured": "true"
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "Export-&&-Import",
+    "kotlin-language-version-configured": "true",
+    "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -71,6 +76,14 @@
       <method v="2" />
     </configuration>
   </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-cffe25b9f5b3-intellij.indexing.shared.core-IU-253.28294.334" />
+        <option value="bundled-js-predefined-d6986cc7102b-c7e53b3be11b-JavaScript-IU-253.28294.334" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="f6494bb3-9fec-48f8-aaee-adbd78d98e93" name="Changes" comment="" />
@@ -78,7 +91,14 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1792798627952</updated>
+      <workItem from="1795803069169" duration="931000" />
+      <workItem from="1795805636384" duration="7056000" />
+      <workItem from="1795816728602" duration="205000" />
+      <workItem from="1796314951089" duration="3287000" />
     </task>
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
   </component>
 </project>

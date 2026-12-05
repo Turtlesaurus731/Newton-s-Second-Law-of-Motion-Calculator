@@ -14,16 +14,21 @@ import java.io.IOException;
  */
 public class App extends Application {
 
+    @Getter private static Stage stage;
     @Getter private static Scene scene;
     @Getter protected static CalculatorController calculatorController;
 
     @Override
-    public void start(Stage stage) throws IOException {
+    public void start(Stage primaryStage) throws IOException {
+        stage = primaryStage;
+
         FXMLLoader calculatorFXML = getFXMLLoader("calculator");
         Parent root = calculatorFXML.load();
         calculatorController = calculatorFXML.getController();
 
+        // Initializes all the necessary manager classes
         FreeBodyDiagram.initialize();
+        ImportExportManager.initialize();
 
         scene = new Scene(root);
         stage.setTitle("Force Vector Calculator");
