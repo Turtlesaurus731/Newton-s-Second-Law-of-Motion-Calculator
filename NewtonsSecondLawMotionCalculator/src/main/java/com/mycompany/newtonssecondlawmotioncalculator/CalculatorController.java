@@ -28,6 +28,8 @@ import lombok.Getter;
 import lombok.Setter;
 import org.joml.Vector2d;
 
+import javax.swing.*;
+
 /**
  * FXML Controller class
  *
@@ -62,6 +64,8 @@ public class CalculatorController implements Initializable {
     private Button exportBtn;
     @FXML
     private Button importBtn;
+    @FXML
+    private ComboBox<String> solveForComboBox;
 
     //Temporary before enzo fix on his end
     @FXML
@@ -81,6 +85,9 @@ public class CalculatorController implements Initializable {
         // Initialize hover details
         FXMLLoader hoverDetailsLoader = App.getFXMLLoader("vector_hover_details");
 
+        // Add options to combo box
+        solveForComboBox.getItems().addAll("Net Force", "Net Acceleration");
+        
         try {
             hoverDetailsRoot = hoverDetailsLoader.load();
             hoverDetailsController = hoverDetailsLoader.getController();
@@ -261,6 +268,11 @@ public class CalculatorController implements Initializable {
 
     @FXML
     void onActionImportButton(ActionEvent event) {
+
+    }
+
+    @FXML
+    void onActionSolveForComboBox(ActionEvent event) {
 
     }
 
