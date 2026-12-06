@@ -4,12 +4,6 @@
     -fx-control-inner-background: #202530;
     -fx-text-fill: #bcbec4;
 }
-/*.root {
-    -fx-base: #121829;
-    -fx-background-color: #121829;
-    -fx-control-inner-background: #202530;
-    -fx-text-fill: #bcbec4;
-}*/
 
 .pane {
     -fx-background-color:  #2c3040

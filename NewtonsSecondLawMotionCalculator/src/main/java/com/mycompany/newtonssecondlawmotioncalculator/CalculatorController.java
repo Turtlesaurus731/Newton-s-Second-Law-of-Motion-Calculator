@@ -248,9 +248,6 @@ public class CalculatorController implements Initializable {
 
     @FXML
     public void onActionInfoButton(ActionEvent actionEvent) {
-        Image image = new Image("/InformationImage01.png");
-        ImageView icon = new ImageView(image);
-
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("INFO");
         alert.setHeaderText(null);
@@ -262,7 +259,6 @@ public class CalculatorController implements Initializable {
             throw new RuntimeException(e);
         }
 
-//        alert.setGraphic(icon);
         alert.setContentText("This is the information about the project, press show details to see how every ui works");
         alert.showAndWait();
     }
