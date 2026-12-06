@@ -136,6 +136,13 @@ public class FreeBodyDiagram {
                 renderArrow(netForceVisualVector);
             }
         }
+
+        // Show warning text if mass is not inputted or inputted badly
+        if (FreeBodyLogic.getMass() <= 0 && calculatorController.isNetResultIsSelected()) {
+            calculatorController.getMassWarning().setOpacity(1);
+        } else {
+            calculatorController.getMassWarning().setOpacity(0);
+        }
     }
 
     /**
