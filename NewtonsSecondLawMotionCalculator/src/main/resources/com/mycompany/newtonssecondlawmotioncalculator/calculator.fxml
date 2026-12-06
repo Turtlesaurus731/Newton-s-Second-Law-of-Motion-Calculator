@@ -22,9 +22,9 @@
             <Pane fx:id="output" prefHeight="500.0" prefWidth="500.0" styleClass="pane">
                <children>
                   <Line endX="250.0" startX="250.0" startY="500.0" />
-                  <Line endY="250.0" startX="508.0" startY="250.0" />
+                  <Line endY="250.0" startX="500.0" startY="250.0" />
                   <Polygon layoutX="250.0" layoutY="58.0" points="-9.0, -36.0, 9.0, -36.0, 0.0, -60.0" stroke="BLACK" strokeType="INSIDE" />
-                  <Polygon layoutX="8.0" layoutY="298.0" points="-9.0, -36.0, 9.0, -36.0, 0.0, -60.0" rotate="270.0" stroke="BLACK" strokeType="INSIDE" />
+                  <Polygon layoutX="10.0" layoutY="298.0" points="-9.0, -36.0, 9.0, -36.0, 0.0, -60.0" rotate="270.0" stroke="BLACK" strokeType="INSIDE" />
                   <Label layoutX="230.0" layoutY="14.0" prefHeight="17.0" prefWidth="1.0" text="Y" />
                   <Label layoutX="16.0" layoutY="260.0" text="X" />
                   <Label layoutX="317.0" layoutY="7.0" prefHeight="49.0" prefWidth="180.0" text="Free Body Diagram: &#10;Added vectors will apear here!" textAlignment="RIGHT" underline="true">
