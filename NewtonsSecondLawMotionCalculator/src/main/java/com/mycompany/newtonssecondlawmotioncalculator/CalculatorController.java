@@ -147,12 +147,12 @@ public class CalculatorController implements Initializable {
 
         // Update mass value only when text is a valid double
         massTextField.textProperty().addListener((obs, oldText, newText) -> {
-            if (newText == null || newText.isBlank()) {
+            if (newText == null) {
                 return;
             }
 
             try {
-                double mass = Double.parseDouble(newText);
+                double mass = !newText.isBlank() ? Double.parseDouble(newText) : 0.0;
                 if (Double.isFinite(mass)) {
                     FreeBodyLogic.setMass(mass);
                     if (netResultIsSelected) {
@@ -164,6 +164,10 @@ public class CalculatorController implements Initializable {
             }
         });
 
+        // Turn it on by default
+        netResultCheckBox.setSelected(true);
+        netResultIsSelected = netResultCheckBox.isSelected();
+
         // Update net acceleration selected
         netResultCheckBox.selectedProperty().addListener(ov->{
             netResultIsSelected = netResultCheckBox.isSelected();
@@ -173,9 +177,6 @@ public class CalculatorController implements Initializable {
                //ignore
             }
         });
-
-        // Turn it on by default
-        netResultCheckBox.setSelected(true);
     }
 
     @FXML
