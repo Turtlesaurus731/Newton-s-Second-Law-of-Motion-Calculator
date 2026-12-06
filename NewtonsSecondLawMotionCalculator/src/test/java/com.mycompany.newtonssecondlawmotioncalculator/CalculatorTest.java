@@ -4,6 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
+import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -67,10 +68,50 @@ public class CalculatorTest {
     }
 
     @Test
-    @DisplayName("testing calculateNetAccelerationVector")
+    @DisplayName("testing calculateNetForceVector with an empty list")
+    void testCalculateNetForceVector5() {
+        Vector2d actual = Calculator.calculateNetForceVector(Collections.emptyList());
+        Vector2d expected = new Vector2d(0, 0);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetAccelerationVector with large/small numbers")
     void testCalculateNetAccelerationVector() {
+        Vector2d actual = Calculator.calculateNetAccelerationVector(new Vector2d(Integer.MIN_VALUE, Integer.MAX_VALUE), 1);
+        Vector2d expected = new Vector2d(Integer.MIN_VALUE, Integer.MAX_VALUE);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetAccelerationVector")
+    void testCalculateNetAccelerationVector2() {
         Vector2d actual = Calculator.calculateNetAccelerationVector(new Vector2d(10, -20), 2);
         Vector2d expected = new Vector2d(5, -10);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetAccelerationVectorZeroMass")
+    void testCalculateNetAccelerationVector3() {
+        Vector2d actual = Calculator.calculateNetAccelerationVector(new Vector2d(10, -20), 0);
+        Vector2d expected = new Vector2d(Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetAccelerationVector zero vector")
+    void testCalculateNetAccelerationVector4() {
+        Vector2d actual = Calculator.calculateNetAccelerationVector(new Vector2d(0, 0), 5);
+        Vector2d expected = new Vector2d(0, 0);
 
         assertEquals(expected.x, actual.x);
         assertEquals(expected.y, actual.y);
@@ -81,6 +122,36 @@ public class CalculatorTest {
     void testConvertToPixelLength() {
         Vector2d actual = Calculator.convertToPixelLength(2.5, new Vector2d(4, -8));
         Vector2d expected = new Vector2d(10, -20);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing convertToPixelLength with a zero ratio")
+    void testConvertToPixelLength2() {
+        Vector2d actual = Calculator.convertToPixelLength(0, new Vector2d(4, -8));
+        Vector2d expected = new Vector2d(0, 0);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing convertToPixelLength with a zero vector")
+    void testConvertToPixelLength3() {
+        Vector2d actual = Calculator.convertToPixelLength(2.5, new Vector2d(0, 0));
+        Vector2d expected = new Vector2d(0, 0);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing convertToPixelLength with negative ratio")
+    void testConvertToPixelLength4() {
+        Vector2d actual = Calculator.convertToPixelLength(-2.5, new Vector2d(4, -8));
+        Vector2d expected = new Vector2d(-10, 20);
 
         assertEquals(expected.x, actual.x);
         assertEquals(expected.y, actual.y);
