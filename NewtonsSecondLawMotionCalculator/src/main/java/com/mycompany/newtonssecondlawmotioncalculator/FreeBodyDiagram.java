@@ -44,17 +44,33 @@ public class FreeBodyDiagram {
     }
 
     public static void renderArrow(VisualVector visualVector) {
-        List<Vector2d> forceVectors = FreeBodyLogic.getTotalForceVectors();
-        newtonPixelRatio = Calculator.calculateNewtonToPixelRatio(forceVectors);
+        // Determine if visual vector is the solved result vector
+        SolverType solverType = calculatorController.getSolverType();
 
-        if (newtonPixelRatio <= 0 || (visualVector.getVectorType() == VectorType.NET_ACCELERATION && FreeBodyLogic.getMass() <= 0)) {
+        VectorType solvedVectorType = (solverType == SolverType.NET_ACCELERATION)
+                ? VectorType.NET_ACCELERATION
+                : VectorType.NET_FORCE;
+        boolean isSolvedVector = (visualVector.getVectorType() == solvedVectorType);
+
+        // Get corresponding input vectors to render
+        List<Vector2d> totalInputVectors = (solverType == SolverType.NET_ACCELERATION)
+                ? FreeBodyLogic.getTotalForceVectors()
+                : FreeBodyLogic.getTotalAccelerationVectors();
+        newtonPixelRatio = Calculator.calculateUnitToPixelRatio(totalInputVectors);
+
+        if (newtonPixelRatio <= 0 || (isSolvedVector && FreeBodyLogic.getMass() <= 0)) {
             output.getChildren().remove(visualVector.getArrowRoot());
             return;
         }
 
         Vector2d pixelVector = Calculator.convertToPixelLength(newtonPixelRatio, visualVector.getVector());
-        if (visualVector.getVectorType() == VectorType.NET_ACCELERATION) {
-            pixelVector.mul(FreeBodyLogic.getMass() * Config.RENDERED_ACCELERATION_VECTOR_RATIO);
+
+        // If we are rendering the solved result vector then we use the cover ratio
+        if (isSolvedVector) {
+            double conversionScale = (solverType == SolverType.NET_ACCELERATION)
+                    ? FreeBodyLogic.getMass() * Config.RENDERED_RESULT_VECTOR_RATIO
+                    : Config.RENDERED_RESULT_VECTOR_RATIO / FreeBodyLogic.getMass();
+            pixelVector.mul(conversionScale);
         }
 
         if (pixelVector.length() <= 0) {
@@ -90,14 +106,15 @@ public class FreeBodyDiagram {
             return;
         }
 
-        // Fetch all necessary data from FreeBodyLogic
-        Vector2d netForceVector = FreeBodyLogic.getNetForceVector();
-        Vector2d netAccelerationVector = FreeBodyLogic.getNetAccelerationVector();
-        double newtonPixelRatio = FreeBodyLogic.getNewtonPixelRatio();
+        // Determine input vector type
+        SolverType solverType = calculatorController.getSolverType();
+        VectorType inputVectorType = (solverType == SolverType.NET_ACCELERATION)
+                ? VectorType.FORCE
+                : VectorType.ACCELERATION;
 
-        // Draw all the force vectors accordingly with newton-pixel ratio
+        // Draw all input vectors for the active solver mode
         for (VisualVector visualVector : visualVectors) {
-            if (visualVector.getVectorType() != VectorType.FORCE) {
+            if (visualVector.getVectorType() != inputVectorType) {
                 continue;
             }
 
@@ -107,13 +124,17 @@ public class FreeBodyDiagram {
         // Sync net force & net acceleration visual vectors with FreeBodyLogic
         updateNetVectors();
 
-        // Render net force visual vector
-        Vector2d pixelNetForceVector = Calculator.convertToPixelLength(newtonPixelRatio, netForceVector);
-        renderArrow(netForceVisualVector);
-
-        // Render net acceleration visual vector
-        if (calculatorController.netAccelerationIsSelected) {
+        // Render the summed net input vector and the solved net result if toggled on
+        if (solverType == SolverType.NET_ACCELERATION) {
+            renderArrow(netForceVisualVector);
+            if (calculatorController.netResultIsSelected) {
+                renderArrow(netAccelerationVisualVector);
+            }
+        } else {
             renderArrow(netAccelerationVisualVector);
+            if (calculatorController.netResultIsSelected) {
+                renderArrow(netForceVisualVector);
+            }
         }
     }
 
@@ -129,6 +150,9 @@ public class FreeBodyDiagram {
         netAccelerationVisualVector.setVector(netAccel != null ? netAccel : new Vector2d());
     }
 
+    /**
+     * Clears all the vector arrows from the diagram and removes them from list cache
+     */
     public static void resetDiagram() {
         for (Pane arrowNode : arrowNodes) {
             output.getChildren().remove(arrowNode);
