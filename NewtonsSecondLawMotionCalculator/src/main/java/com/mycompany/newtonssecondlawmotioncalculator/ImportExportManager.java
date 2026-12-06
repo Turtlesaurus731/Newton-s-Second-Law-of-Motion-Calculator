@@ -101,14 +101,14 @@ public class ImportExportManager {
      * @param lineString The line string as a StringBuilder object
      */
     private static void exportVector(StringBuilder lineString) {
-        List<VisualVector> forceVectorsList = calculatorController.getForceVectorListView().getItems();
+        List<VisualVector> vectorsList = calculatorController.getVectorListView().getItems();
 
-        for (int i = 0; i < forceVectorsList.size(); i++) {
-            VisualVector forceVisualVector = forceVectorsList.get(i);
+        for (int i = 0; i < vectorsList.size(); i++) {
+            VisualVector forceVisualVector = vectorsList.get(i);
             Vector2d forceVector = forceVisualVector.getVector();
             lineString.append(String.format("%.2f;%.2f", forceVector.x(), forceVector.y()));
 
-            if (i != forceVectorsList.size() - 1) {
+            if (i != vectorsList.size() - 1) {
                 lineString.append(",");
             }
         }
@@ -122,7 +122,7 @@ public class ImportExportManager {
      */
     private static void exportOptions(StringBuilder lineString) {
         double mass = FreeBodyLogic.getMass();
-        boolean netAccelerationChecked = calculatorController.netAccelerationIsSelected;
+        boolean netAccelerationChecked = calculatorController.netResultIsSelected;
 
         lineString.append(String.format("%.2f,", mass));
         lineString.append(netAccelerationChecked);
@@ -140,7 +140,7 @@ public class ImportExportManager {
         }
 
         CalculatorController calculatorController = App.getCalculatorController();
-        ListView<VisualVector> forceVectorListView = calculatorController.getForceVectorListView();
+        ListView<VisualVector> vectorListView = calculatorController.getVectorListView();
 
         String[] vectorsStringData = vectorLineData.split(",");
 
@@ -170,8 +170,8 @@ public class ImportExportManager {
                 FreeBodyLogic.getVisualVectors().put(forceVisualVector.getUuid(), forceVisualVector);
                 FreeBodyLogic.setForceVector(uuid, forceVisualVector.getVector());
 
-                forceVectorListView.getItems().add(forceVisualVector);
-                calculatorController.updateForceVectorOrders();
+                vectorListView.getItems().add(forceVisualVector);
+                calculatorController.updateVectorOrders();
             } catch (Exception e) {
                 // Ignored
             }
@@ -194,7 +194,7 @@ public class ImportExportManager {
         FreeBodyLogic.setMass(mass);
 
         // Load net acceleration check box
-        calculatorController.getNetAccelerationCheckBox().setSelected(showNetAcceleration);
+        calculatorController.getNetResultCheckBox().setSelected(showNetAcceleration);
     }
 
     private enum DataType {

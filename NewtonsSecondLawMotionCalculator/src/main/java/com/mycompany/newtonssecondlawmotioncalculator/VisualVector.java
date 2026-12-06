@@ -258,13 +258,13 @@ public class VisualVector {
      * @param event The mouse event
      */
     private void selectVector(MouseEvent event) {
-        ListView<VisualVector> forceVectorListView = App.getCalculatorController().getForceVectorListView();
+        ListView<VisualVector> vectorListView = App.getCalculatorController().getVectorListView();
 
         // Select or deselect depending on if hte vector is already chosen in the list view
-        if (order == forceVectorListView.getSelectionModel().getSelectedIndex()) {
-            forceVectorListView.getSelectionModel().select(null);
-        } else if (order < forceVectorListView.getItems().size() && order >= 0) {
-            forceVectorListView.getSelectionModel().select(order);
+        if (order == vectorListView.getSelectionModel().getSelectedIndex()) {
+            vectorListView.getSelectionModel().select(null);
+        } else if (order < vectorListView.getItems().size() && order >= 0) {
+            vectorListView.getSelectionModel().select(order);
         }
     }
 
