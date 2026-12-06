@@ -11,6 +11,10 @@
     -fx-text-fill: #bcbec4;
 }*/
 
+.pane {
+    -fx-background-color:  #2c3040
+}
+
 .label {
     -fx-text-fill: #bcbec4;
 }

@@ -19,7 +19,7 @@
    <children>
       <StackPane alignment="CENTER_RIGHT" nodeOrientation="RIGHT_TO_LEFT" style="-fx-background-color: #ffffff;">
          <children>
-            <Pane fx:id="output" prefHeight="500.0" prefWidth="500.0" style="-fx-background-color: #ffffff;">
+            <Pane fx:id="output" prefHeight="500.0" prefWidth="500.0" styleClass="pane">
                <children>
                   <Line endX="250.0" startX="250.0" startY="500.0" />
                   <Line endY="250.0" startX="508.0" startY="250.0" />
