@@ -13,9 +13,26 @@ public class Calculator {
      * @return The net force vector in Newtons
      */
     public static Vector2d calculateNetForceVector(List<Vector2d> forceVectors) {
-        Vector2d netForceVector = new Vector2d();
-        forceVectors.stream().forEach(netForceVector::add);
-        return netForceVector;
+        return calculateNetVector(forceVectors);
+    }
+
+    /**
+     * Calculates the net force vector given a net acceleration vector and the mass. [ F = ma ]
+     * @param netAccelerationVector The net acceleration vector in m/s^2
+     * @param mass The mass in kilograms
+     * @return The net force vector in Newtons
+     */
+    public static Vector2d calculateNetForceVector(Vector2d netAccelerationVector, double mass) {
+        return new Vector2d(netAccelerationVector).mul(mass);
+    }
+
+    /**
+     * Calculates the net acceleration vector given a bunch of acceleration vectors
+     * @param accelerationVectors The acceleration vectors in m/s^2
+     * @return The net acceleration vector in m/s^2
+     */
+    public static Vector2d calculateNetAccelerationVector(List<Vector2d> accelerationVectors) {
+        return calculateNetVector(accelerationVectors);
     }
 
     /**
@@ -28,15 +45,21 @@ public class Calculator {
         return new Vector2d(netForceVector).div(mass);
     }
 
+    private static Vector2d calculateNetVector(List<Vector2d> vectors) {
+        Vector2d netVector = new Vector2d();
+        vectors.forEach(netVector::add);
+        return netVector;
+    }
+
     /**
-     * Calculates the Newton-Pixel ratio for the force vector lines
-     * @param totalForceVectors The force vectors that will be rendered in canvas
+     * Calculates the Unit-Pixel ratio for the input vector lines
+     * @param totalInputVectors The input vectors that will be rendered in canvas
      * @return The Newton-Pixel ratio that fits all the force vectors in the canvas
      */
-    public static double calculateNewtonToPixelRatio(List<Vector2d> totalForceVectors) {
-        if (totalForceVectors == null || totalForceVectors.isEmpty()) {
+    public static double calculateUnitToPixelRatio(List<Vector2d> totalInputVectors) {
+        if (totalInputVectors == null || totalInputVectors.isEmpty()) {
             // TODO: Think of using exceptions
-            System.out.println("No force vectors provided to calculate ratio");
+            System.out.println("No input vectors provided to calculate ratio");
             return -1;
         }
 
@@ -48,7 +71,7 @@ public class Calculator {
 
         double maxLength = 0;
 
-        for (Vector2d forceVector : totalForceVectors) {
+        for (Vector2d forceVector : totalInputVectors) {
             if (forceVector != null && forceVector.length() > maxLength) {
                 maxLength = forceVector.length();
             }
@@ -63,12 +86,12 @@ public class Calculator {
     }
 
     /**
-     * Converts a force vector's coordinates from Newtons to Pixels
-     * @param newtonToPixelRatio The Newton-Pixel ratio
-     * @param forceVector The force vector to convert
+     * Converts an input vector's coordinates from its corresponding unit to Pixels
+     * @param unitToPixelRatio The Unit-Pixel ratio
+     * @param inputVector The input vector to convert (force or acceleration)
      * @return A separate copy of the force vector with its coordinates converted to pixels
      */
-    public static Vector2d convertToPixelLength(double newtonToPixelRatio, Vector2d forceVector) {
-        return new Vector2d(forceVector).mul(newtonToPixelRatio);
+    public static Vector2d convertToPixelLength(double unitToPixelRatio, Vector2d inputVector) {
+        return new Vector2d(inputVector).mul(unitToPixelRatio);
     }
 }
