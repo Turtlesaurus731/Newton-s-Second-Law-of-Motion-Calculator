@@ -40,7 +40,13 @@ public class CalculatorController implements Initializable {
     @FXML
     private Pane output;
     @FXML
-    private ListView<VisualVector> forceVectorListView;
+    private Label vectorListTitle;
+    @FXML
+    private ListView<VisualVector> vectorListView;
+    @FXML
+    private Label addVectorLabel;
+    @FXML
+    private Label vectorUnitLabel;
     @FXML
     private TextField xForceVectorTextField;
     @FXML
@@ -54,7 +60,9 @@ public class CalculatorController implements Initializable {
     @FXML
     private TextField massTextField;
     @FXML
-    private CheckBox netAccelerationCheckBox;
+    private CheckBox netResultCheckBox;
+    @FXML
+    private Label massWarning;
     @FXML
     private Button infoButton;
     @FXML
@@ -63,15 +71,16 @@ public class CalculatorController implements Initializable {
     private Button importBtn;
     @FXML
     private ComboBox<String> solveForComboBox;
-
-    //Temporary before enzo fix on his end
     @FXML
-    @Getter private CheckBox darkModeToggleCheckBox;
+    private CheckBox darkModeToggleCheckBox;
 
-    public boolean netAccelerationIsSelected;
+    // Properties
+    public boolean netResultIsSelected;
+    public SolverType solverType = SolverType.NET_ACCELERATION;
 
-    @Getter private VBox hoverDetailsRoot;
-    @Getter private VectorHoverDetailsController hoverDetailsController;
+    // Cached References
+    private VBox hoverDetailsRoot;
+    private VectorHoverDetailsController hoverDetailsController;
 
     /**
      * Initializes the controller class.
@@ -81,9 +90,10 @@ public class CalculatorController implements Initializable {
         // Initialize hover details
         FXMLLoader hoverDetailsLoader = App.getFXMLLoader("vector_hover_details");
 
-        // Add options to combo box
-        solveForComboBox.getItems().addAll("Net Force", "Net Acceleration");
-        
+        // Initialize solver combo box
+        solveForComboBox.getItems().addAll("Net Acceleration", "Net Force");
+        solveForComboBox.setValue("Net Acceleration");
+
         try {
             hoverDetailsRoot = hoverDetailsLoader.load();
             hoverDetailsController = hoverDetailsLoader.getController();
@@ -94,7 +104,7 @@ public class CalculatorController implements Initializable {
         }
 
         // Detect changes in list view and re-render diagram
-        forceVectorListView.getItems().addListener((ListChangeListener<? super VisualVector>) change -> {
+        vectorListView.getItems().addListener((ListChangeListener<? super VisualVector>) change -> {
             try {
                 FreeBodyDiagram.render();
             } catch (Exception e) {
@@ -145,7 +155,7 @@ public class CalculatorController implements Initializable {
                 double mass = Double.parseDouble(newText);
                 if (Double.isFinite(mass)) {
                     FreeBodyLogic.setMass(mass);
-                    if (netAccelerationIsSelected) {
+                    if (netResultIsSelected) {
                         FreeBodyDiagram.render();
                     }
                 }
@@ -155,8 +165,8 @@ public class CalculatorController implements Initializable {
         });
 
         // Update net acceleration selected
-        netAccelerationCheckBox.selectedProperty().addListener(ov->{
-            netAccelerationIsSelected = netAccelerationCheckBox.isSelected();
+        netResultCheckBox.selectedProperty().addListener(ov->{
+            netResultIsSelected = netResultCheckBox.isSelected();
             try {
                 FreeBodyDiagram.render();
             } catch (IOException e) {
@@ -176,42 +186,46 @@ public class CalculatorController implements Initializable {
         String uuid = UUID.randomUUID().toString();
         Vector2d vector = new Vector2d(x, y);
 
-        VisualVector visualVector = new VisualVector(uuid, vector, VectorType.FORCE);
+        VectorType vectorType = solverType == SolverType.NET_ACCELERATION ? VectorType.FORCE : VectorType.ACCELERATION;
+        VisualVector visualVector = new VisualVector(uuid, vector, vectorType);
+
+        switch (vectorType) {
+            case FORCE -> FreeBodyLogic.setForceVector(uuid, visualVector.getVector());
+            case ACCELERATION -> FreeBodyLogic.setAccelerationVector(uuid, visualVector.getVector());
+        }
 
         FreeBodyLogic.getVisualVectors().put(visualVector.getUuid(), visualVector);
-        FreeBodyLogic.setForceVector(uuid, visualVector.getVector());
 
-        forceVectorListView.getItems().add(visualVector);
-        updateForceVectorOrders();
+        vectorListView.getItems().add(visualVector);
+        updateVectorOrders();
     }
 
     @FXML
     private void onActionRemoveButton(ActionEvent actionEvent) {
-        int selectedIdx = forceVectorListView.getSelectionModel().getSelectedIndex();
+        int selectedIdx = vectorListView.getSelectionModel().getSelectedIndex();
 
         if (selectedIdx == -1) {
             return;
         }
 
-        VisualVector selectedVisualVector = forceVectorListView.getItems().get(selectedIdx);
+        VisualVector selectedVisualVector = vectorListView.getItems().get(selectedIdx);
 
         // Remove all outside references to the visual vector
         FreeBodyLogic.getVisualVectors().remove(selectedVisualVector.getUuid());
-        FreeBodyLogic.removeForceVector(selectedVisualVector.getUuid());
+
+        switch (selectedVisualVector.getVectorType()) {
+            case FORCE -> FreeBodyLogic.removeForceVector(selectedVisualVector.getUuid());
+            case ACCELERATION -> FreeBodyLogic.removeAccelerationVector(selectedVisualVector.getUuid());
+        }
 
         // Remove the visual vector from the list view (and de-render it)
-        forceVectorListView.getItems().remove(selectedVisualVector);
-        updateForceVectorOrders();
+        vectorListView.getItems().remove(selectedVisualVector);
+        updateVectorOrders();
     }
 
     @FXML
     private void onActionResetButton(ActionEvent actionEvent) {
         reset();
-    }
-
-    @FXML
-    private void onActionNetAccelerationCheckBox(ActionEvent actionEvent) {
-        // TODO
     }
 
     @FXML
@@ -250,6 +264,36 @@ public class CalculatorController implements Initializable {
     }
 
     @FXML
+    private void onActionSolveForComboBox(ActionEvent event) {
+        String selectedSolver = solveForComboBox.getValue();
+        SolverType newSolverType = SolverType.fromName(selectedSolver);
+
+        // Don't do anything if the selected solver is the same
+        if (newSolverType == solverType) {
+            return;
+        }
+
+        // Reset the entire diagram
+        reset();
+        solverType = newSolverType;
+
+        // Update all the labels
+        String vectorListText = String.format(
+                "%s Vectors", solverType == SolverType.NET_ACCELERATION ? "Force" : "Acceleration"
+        );
+        String addVectorText = String.format(
+                "Add %s Vector", solverType == SolverType.NET_ACCELERATION ? "Force" : "Acceleration"
+                );
+        String vectorUnitText = solverType == SolverType.NET_ACCELERATION ? "N" : "m/s^2";
+        String netResultText = String.format("Show %s", solverType.getName());
+
+        vectorListTitle.setText(vectorListText);
+        addVectorLabel.setText(addVectorText);
+        vectorUnitLabel.setText(vectorUnitText);
+        netResultCheckBox.setText(netResultText);
+    }
+
+    @FXML
     private void onActionImportButton(ActionEvent actionEvent) {
         ImportExportManager.importFile();
     }
@@ -258,16 +302,12 @@ public class CalculatorController implements Initializable {
     private void onActionExportButton(ActionEvent actionEvent) {
         ImportExportManager.exportFile();
     }
-  
-    @FXML
-    private void onActionSolveForComboBox(ActionEvent event) {
-    }
-  
+
     /**
      * Resets the calculator controller's diagram and calculations
      */
     public void reset() {
-        for (VisualVector item : forceVectorListView.getItems()) {
+        for (VisualVector item : vectorListView.getItems()) {
             if (item != null) {
                 item.setOrder(0);
             }
@@ -280,17 +320,17 @@ public class CalculatorController implements Initializable {
 
         // Clear data & calculations
         FreeBodyLogic.reset();
-        forceVectorListView.getItems().clear();
+        vectorListView.getItems().clear();
         FreeBodyDiagram.resetDiagram();
     }
     
     /**
      * Updates the visual vectors' order fields according to list view
      */  
-    private void updateForceVectorOrders() {
-        var forceVectors = forceVectorListView.getItems();
-        for (int i = 0; i < forceVectors.size(); i++) {
-            VisualVector visualVector = forceVectors.get(i);
+    public void updateVectorOrders() {
+        var vectors = vectorListView.getItems();
+        for (int i = 0; i < vectors.size(); i++) {
+            VisualVector visualVector = vectors.get(i);
             if (visualVector != null) {
                 visualVector.setOrder(i + 1);
             }
