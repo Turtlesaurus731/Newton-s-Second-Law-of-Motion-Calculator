@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -48,7 +49,7 @@ public class CalculatorTest {
     @Test
     @DisplayName("testing calculateNetForceVector with only 1 vector")
     void testCalculateNetForceVector3() {
-        Vector2d actual = Calculator.calculateNetForceVector(Arrays.asList(
+        Vector2d actual = Calculator.calculateNetForceVector(List.of(
                 new Vector2d(50, -50)));
         Vector2d expected = new Vector2d(50, -50);
 
@@ -59,7 +60,7 @@ public class CalculatorTest {
     @Test
     @DisplayName("testing calculateNetForceVector with large/small numbers")
     void testCalculateNetForceVector4() {
-        Vector2d actual = Calculator.calculateNetForceVector(Arrays.asList(
+        Vector2d actual = Calculator.calculateNetForceVector(List.of(
                 new Vector2d(Integer.MIN_VALUE, Integer.MAX_VALUE)));
         Vector2d expected = new Vector2d(Integer.MIN_VALUE, Integer.MAX_VALUE);
 
@@ -71,6 +72,36 @@ public class CalculatorTest {
     @DisplayName("testing calculateNetForceVector with an empty list")
     void testCalculateNetForceVector5() {
         Vector2d actual = Calculator.calculateNetForceVector(Collections.emptyList());
+        Vector2d expected = new Vector2d(0, 0);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetForceVector using acceleration vector")
+    void testCalculateNetForceVector6() {
+        Vector2d actual = Calculator.calculateNetForceVector(new Vector2d(2, -4), 5);
+        Vector2d expected = new Vector2d(10, -20);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetForceVector empty vector")
+    void testCalculateNetForceVector7() {
+        Vector2d actual = Calculator.calculateNetForceVector(new Vector2d(0, 0), 5);
+        Vector2d expected = new Vector2d(0, 0);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetForceVector 0 mass")
+    void testCalculateNetForceVector8() {
+        Vector2d actual = Calculator.calculateNetForceVector(new Vector2d(2, -4), 0);
         Vector2d expected = new Vector2d(0, 0);
 
         assertEquals(expected.x, actual.x);
@@ -112,6 +143,39 @@ public class CalculatorTest {
     void testCalculateNetAccelerationVector4() {
         Vector2d actual = Calculator.calculateNetAccelerationVector(new Vector2d(0, 0), 5);
         Vector2d expected = new Vector2d(0, 0);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetAccelerationVector with multiple vectors")
+    void testCalculateNetAccelerationVector5() {
+        Vector2d actual = Calculator.calculateNetAccelerationVector(Arrays.asList(
+                new Vector2d(1, 2),
+                new Vector2d(3, -4),
+                new Vector2d(-0.5, 6)));
+        Vector2d expected = new Vector2d(3.5, 4.0);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetAccelerationVector with an empty list")
+    void testCalculateNetAccelerationVector6() {
+        Vector2d actual = Calculator.calculateNetAccelerationVector(Collections.emptyList());
+        Vector2d expected = new Vector2d(0, 0);
+
+        assertEquals(expected.x, actual.x);
+        assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("testing calculateNetAccelerationVector with a single vector")
+    void testCalculateNetAccelerationVector7() {
+        Vector2d actual = Calculator.calculateNetAccelerationVector(List.of(new Vector2d(3, -4)));
+        Vector2d expected = new Vector2d(3, -4);
 
         assertEquals(expected.x, actual.x);
         assertEquals(expected.y, actual.y);
