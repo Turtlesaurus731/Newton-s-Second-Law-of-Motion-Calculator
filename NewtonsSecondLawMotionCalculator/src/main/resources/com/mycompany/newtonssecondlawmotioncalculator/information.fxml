@@ -11,7 +11,7 @@
 
 <HBox fx:id="infoContainer" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="557.0" prefWidth="1020.0" style="-fx-base: #11141c; -fx-background-color: #121829; -fx-control-inner-background: #202530;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox prefHeight="525.0" prefWidth="585.0">
+      <VBox prefHeight="580.0" prefWidth="565.0">
          <children>
             <ImageView fitHeight="325.0" fitWidth="581.0" pickOnBounds="true" preserveRatio="true">
                <image>
@@ -43,7 +43,7 @@
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </Label>
-                  <Label prefWidth="387.0" text="To add a force vector, you need to input the x and why coordinate of &#10;the vector of the corresponding boxes. &#10;(The box on the left is for x coordinate and the box on the right is for&#10; the y coordinate)&#10;&#10;Once having written down your vectors components into the textfields,&#10;you may press the add button. Once pressed, your vector should apear &#10;in the section number 2. &#10;&#10;If you want to remove a force vector, you must select the undesirable &#10;vector in section 2 by clicking it with your cursor. &#10;You may then press the remove button and it should remove it &#10;&#10;The resset button will remove all force vectors and will wipe the all the &#10;texfields clean. " />
+                  <Label prefWidth="387.0" text="To add a force vector, you need to input the x and y coordinate of &#10;the vector of the corresponding boxes. &#10;(The box on the left is for x coordinate and the box on the right is for&#10; the y coordinate)&#10;&#10;Once having written down your vectors components into the textfields,&#10;you may press the add button. Once pressed, your vector should apear &#10;in the section number 2. &#10;&#10;If you want to remove a force vector, you must select the undesirable &#10;vector in section 2 by clicking it with your cursor. &#10;You may then press the remove button and it should remove it &#10;&#10;The resset button will remove all force vectors and will wipe the all the &#10;texfields clean. " />
                   <Label style="-fx-text-fill: #ebe715;" text="2. List of Currently Added Force Vectors">
                      <font>
                         <Font name="System Bold" size="12.0" />
