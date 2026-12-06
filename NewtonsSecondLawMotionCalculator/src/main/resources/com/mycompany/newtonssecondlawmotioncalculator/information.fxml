@@ -9,24 +9,35 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox fx:id="infoContainer" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="1000.0" style="-fx-base: #11141c; -fx-background-color: #121829; -fx-control-inner-background: #202530;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<HBox fx:id="infoContainer" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="557.0" prefWidth="1020.0" style="-fx-base: #11141c; -fx-background-color: #121829; -fx-control-inner-background: #202530;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox prefHeight="417.0" prefWidth="581.0">
+      <VBox prefHeight="525.0" prefWidth="585.0">
          <children>
             <ImageView fitHeight="325.0" fitWidth="581.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../../InformationImage01.png" />
+                  <Image url="@../../../InformationImage02.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="325.0" fitWidth="581.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../InformationImage03.png" />
                </image>
             </ImageView>
          </children>
       </VBox>
       <ScrollPane fitToWidth="true" prefHeight="700.0" prefWidth="463.0">
          <content>
-            <VBox prefHeight="698.0" prefWidth="417.0" spacing="6.0">
+            <VBox spacing="6.0">
                <padding>
-                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                  <Insets bottom="15.0" left="15.0" top="15.0" />
                </padding>
                <children>
+                  <Label text="0. Solve For">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <Label prefHeight="57.0" prefWidth="387.0" text="This is the very first thing you need to look at when starting the program.&#10;Here you can choose to solve for Net Acceleration or Net Force. &#10;When switching between the two, all the other fields will update." />
                   <Label style="-fx-font-weight: bold; -fx-text-fill: #cd1212;" text="1. Adding Force Vector" textFill="#cd1212">
                      <font>
                         <Font name="System Bold" size="12.0" />
@@ -44,19 +55,19 @@
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </Label>
-                  <Label text="Here you can add the mass, it should autimatically update the graph that&#10;apears in section 4 if there are force vectors listed in section 2. &#10;You may check &quot;Show Net Acceleration&quot; to display an additional &#10;vector in section 4 that shows the net Acceleration&#10;" />
+                  <Label prefWidth="386.0" text="Here you can add the mass, it should autimatically update the graph that&#10;apears in section 4 if there are force vectors listed in section 2. &#10;You may check &quot;Show Net Acceleration&quot; to display an additional &#10;vector in section 4 that shows the net Acceleration&#10;" />
                   <Label style="-fx-text-fill: #cd6520;" text="4. The Graph Display">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </Label>
                   <Label text="Whenever you add a force vector, mass and or toggle on the &#10;Acceleration, The resulting vectors should apear here on screen. &#10;You can also hover over and press any vector in the section 4 to &#10;have its details be displayed. Furthermore, the vectors are colour&#10;coded to help distinguish them.&#10;Orange is net acceleration&#10;Green is net force&#10;Blue and red are force components&#10;Black is your standard force vector" />
-                  <Label style="-fx-text-fill: #40c628;" text="5. Personalization">
+                  <Label style="-fx-text-fill: #40c628;" text="5. Personalization &amp; Quality of Life">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </Label>
-                  <Label text="You can toggle night mode on and off depending on your needs &#10;and preferences. The Dark mode is the default setting but you can turn it&#10;off whenever you like. " />
+                  <Label text="You can toggle night mode on and off depending on your needs &#10;and preferences. The Dark mode is the default setting but you can turn it&#10;off whenever you like. &#10;Here you may also export your current work from the calculator and &#10;import the csv file for quick and easy use. &#10;(removing the need to re-input all your vectors manually!)" />
                </children>
             </VBox>
          </content>
