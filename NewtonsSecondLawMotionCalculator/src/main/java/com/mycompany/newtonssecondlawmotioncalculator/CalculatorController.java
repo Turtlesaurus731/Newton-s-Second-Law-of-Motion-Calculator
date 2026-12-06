@@ -173,6 +173,9 @@ public class CalculatorController implements Initializable {
                //ignore
             }
         });
+
+        // Turn it on by default
+        netResultCheckBox.setSelected(true);
     }
 
     @FXML

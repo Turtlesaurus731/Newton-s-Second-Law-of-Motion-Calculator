@@ -58,8 +58,8 @@ public class ImportExportManager {
                 }
 
                 switch (lineDataType) {
-                    case VECTOR -> readVector(line);
                     case OPTIONS -> readOptions(line);
+                    case VECTOR -> readVector(line);
                     default -> {}
                 }
 
@@ -87,8 +87,8 @@ public class ImportExportManager {
         try (FileWriter fileWriter = new FileWriter(file)) {
             StringBuilder data = new StringBuilder();
 
-            exportVector(data);
             exportOptions(data);
+            exportVector(data);
 
             fileWriter.write(data.toString());
         } catch (Exception e) {
@@ -121,11 +121,14 @@ public class ImportExportManager {
      * @param lineString The line string as StringBuilder object
      */
     private static void exportOptions(StringBuilder lineString) {
+        SolverType solverType = calculatorController.getSolverType();
         double mass = FreeBodyLogic.getMass();
-        boolean netAccelerationChecked = calculatorController.netResultIsSelected;
+        boolean netResultChecked = calculatorController.netResultIsSelected;
+        char solverId = (solverType == SolverType.NET_ACCELERATION) ? 'A' : 'F';
 
+        lineString.append(String.format("%c,", solverId));
         lineString.append(String.format("%.2f,", mass));
-        lineString.append(netAccelerationChecked);
+        lineString.append(netResultChecked);
 
         lineString.append("\n");
     }
@@ -186,20 +189,25 @@ public class ImportExportManager {
     private static void readOptions(String optionsLineData) {
         String[] optionsData = optionsLineData.split(",");
 
-        double mass = Double.parseDouble(optionsData[0]);
-        boolean showNetAcceleration = Boolean.parseBoolean(optionsData[1]);
+        String solverId = optionsData[0];
+        double mass = Double.parseDouble(optionsData[1]);
+        boolean showNetResult = Boolean.parseBoolean(optionsData[2]);
+
+        // Set solver type
+        String solverName = solverId.equals("A") ? "Net Acceleration" : "Net Force";
+        calculatorController.getSolveForComboBox().setValue(solverName);
 
         // Load mass
         calculatorController.getMassTextField().setText(optionsData[0]);
         FreeBodyLogic.setMass(mass);
 
-        // Load net acceleration check box
-        calculatorController.getNetResultCheckBox().setSelected(showNetAcceleration);
+        // Load net result check box
+        calculatorController.getNetResultCheckBox().setSelected(showNetResult);
     }
 
     private enum DataType {
-        VECTOR(0),
-        OPTIONS(1);
+        OPTIONS(0),
+        VECTOR(1);
 
         private final int lineIdx;
 

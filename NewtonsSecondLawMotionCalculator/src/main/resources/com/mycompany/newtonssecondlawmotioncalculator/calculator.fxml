@@ -93,7 +93,7 @@
                   <Insets right="45.0" />
                </padding>
             </HBox>
-            <CheckBox fx:id="netResultCheckBox" mnemonicParsing="false" onAction="#onActionNetResultCheckBox" text="Show Net Acceleration" />
+            <CheckBox fx:id="netResultCheckBox" mnemonicParsing="false" text="Show Net Acceleration" />
             <Label fx:id="massWarning" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" opacity="0.0" prefHeight="18.0" style="-fx-text-fill: #ff0000;" text="Please input a mass to show the net result!" />
             <VBox alignment="BASELINE_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
                <children>
