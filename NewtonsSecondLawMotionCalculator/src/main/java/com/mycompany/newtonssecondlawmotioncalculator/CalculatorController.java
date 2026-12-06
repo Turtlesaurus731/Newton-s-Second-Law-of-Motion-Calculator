@@ -164,6 +164,10 @@ public class CalculatorController implements Initializable {
             }
         });
 
+        // Turn it on by default
+        netResultCheckBox.setSelected(true);
+        netResultIsSelected = netResultCheckBox.isSelected();
+
         // Update net acceleration selected
         netResultCheckBox.selectedProperty().addListener(ov->{
             netResultIsSelected = netResultCheckBox.isSelected();
@@ -173,9 +177,6 @@ public class CalculatorController implements Initializable {
                //ignore
             }
         });
-
-        // Turn it on by default
-        netResultCheckBox.setSelected(true);
     }
 
     @FXML
