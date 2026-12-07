@@ -23,10 +23,15 @@ Some Key functionalities include:
   5. Managed Trello, Project submissions and GitHub organization
 
 * Daniel Haddadeen
-  1. Implemented Calculator logic and all Backend math
-  2. Designed the vectors, had them display 
+  1. Implemented all of the Calculator class logic and all backend math
+  2. Implemented all of the backend logic for rendering vectors & designed the vectors
+  3. Implemented Importing & Exporting features
+  4. Implemented "Solve For" feature and its backend logic
+  5. Patched major bugs in the application
 
 * Enzo Savaris
 
-  1. Implemented all controller methods
+  1. Implemented base CalculatorController handlers
   2. Implemented most unit tests for calculator methods
+  3. Implemented base logic for creating the Net Result vector
+  4. Implemented theme switching (dark & light mode) 
