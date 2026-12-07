@@ -9,12 +9,17 @@ import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.event.ActionEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Line;
+import javafx.scene.shape.Polygon;
+import javafx.scene.shape.Shape;
 import javafx.util.converter.DoubleStringConverter;
 import lombok.Getter;
 import org.joml.Vector2d;
@@ -67,6 +72,8 @@ public class CalculatorController implements Initializable {
     private ComboBox<String> solveForComboBox;
     @FXML
     private CheckBox darkModeToggleCheckBox;
+    @FXML
+    private Group outputAxes;
 
     // Controller Properties
     public boolean netResultIsSelected;
@@ -252,6 +259,17 @@ public class CalculatorController implements Initializable {
      */
     @FXML
     private void onActionDarkModeToggleCheckBox(ActionEvent actionEvent) {
+        // Update the axes colors
+        for (Node node : outputAxes.getChildren()) {
+            Color color = (darkModeToggleCheckBox.isSelected()) ? Color.web("#dddddd") : Color.BLACK;
+
+            if (node instanceof Line line) {
+                line.setStroke(color);
+            } else if (node instanceof Polygon polygon) {
+                polygon.setFill(color);
+            }
+        }
+        
         if (darkModeToggleCheckBox.isSelected()) {
             if (!root.getStylesheets().contains(getClass().getResource("/dark-theme.css").toExternalForm())) {
                 root.getStylesheets().add(getClass().getResource("/dark-theme.css").toExternalForm());
@@ -259,6 +277,7 @@ public class CalculatorController implements Initializable {
         } else {
             root.getStylesheets().remove(getClass().getResource("/dark-theme.css").toExternalForm());
         }
+
         if (hoverDetailsController != null) {
             hoverDetailsController.setDarkMode(darkModeToggleCheckBox.isSelected());
         }
