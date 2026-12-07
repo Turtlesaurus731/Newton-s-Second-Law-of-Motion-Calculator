@@ -53,8 +53,8 @@ public class VisualVector {
         this.vector = vector;
         this.vectorType = vectorType;
 
-        initializeColor();
         initializeArrow();
+        initializeColor();
         initializeHovering();
     }
 
@@ -63,8 +63,8 @@ public class VisualVector {
         this.vector = new Vector2d();
         this.vectorType = vectorType;
 
-        initializeColor();
         initializeArrow();
+        initializeColor();
         initializeHovering();
     }
 
@@ -82,7 +82,6 @@ public class VisualVector {
 
     /**
      * Initializes ArrowController and caches arrow nodes for the VisualVector
-     * @throws IOException
      */
     public void initializeArrow() throws IOException {
         this.arrowLoader = App.getFXMLLoader("arrow");
@@ -126,7 +125,6 @@ public class VisualVector {
      * @param endX The end point X
      * @param endY The end point Y
      * @return The root of the arrow created
-     * @throws IOException
      */
     public Pane render(double originX, double originY, double endX, double endY) throws IOException {
         arrowController.setPoints(originX, endX, originY, endY);
@@ -251,6 +249,10 @@ public class VisualVector {
     private void updateColor(boolean isDarkMode) {
         Map<VectorType, Color> vectorTypeColorMap = Config.vectorTypeToColor.get(isDarkMode);
         color = vectorTypeColorMap.get(vectorType);
+
+        if (arrowController != null) {
+            arrowController.setColor(color);
+        }
     }
 
     /**
@@ -261,10 +263,10 @@ public class VisualVector {
         ListView<VisualVector> vectorListView = App.getCalculatorController().getVectorListView();
 
         // Select or deselect depending on if hte vector is already chosen in the list view
-        if (order == vectorListView.getSelectionModel().getSelectedIndex()) {
+        if ((order - 1) == vectorListView.getSelectionModel().getSelectedIndex()) {
             vectorListView.getSelectionModel().select(null);
-        } else if (order < vectorListView.getItems().size() && order >= 0) {
-            vectorListView.getSelectionModel().select(order);
+        } else if ((order - 1) < vectorListView.getItems().size() && (order - 1) >= 0) {
+            vectorListView.getSelectionModel().select(order - 1);
         }
     }
 
@@ -288,6 +290,6 @@ public class VisualVector {
 
     @Override
     public String toString() {
-        return String.format("<%.1f, %.1f> %s Vector", vector.x(), vector.y(), vectorType.getName());
+        return String.format("[%.1f, %.1f] %s Vector %d", vector.x(), vector.y(), vectorType.getName(), order);
     }
 }

@@ -33,6 +33,7 @@ public class App extends Application {
         scene = new Scene(root);
         stage.setTitle("Force Vector Calculator");
         stage.setScene(scene);
+        stage.setResizable(false);
         stage.show();
     }
 
@@ -40,6 +41,11 @@ public class App extends Application {
         scene.setRoot(getFXMLLoader(fxml).load());
     }
 
+    /**
+     * Gets the FXML loader for an FXML file
+     * @param fxml The file name of the FXML
+     * @return The FXMLLoader of the FXML
+     */
     public static FXMLLoader getFXMLLoader(String fxml) {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));

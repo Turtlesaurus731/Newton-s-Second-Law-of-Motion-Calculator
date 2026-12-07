@@ -8,6 +8,7 @@ import javafx.scene.layout.VBox;
 import org.joml.Vector2d;
 
 import java.net.URL;
+import java.util.HashMap;
 import java.util.ResourceBundle;
 
 public class VectorHoverDetailsController implements Initializable {
@@ -96,7 +97,6 @@ public class VectorHoverDetailsController implements Initializable {
      */
     private void updateDetails(VisualVector visualVector) {
         if (visualVector == null) {
-            System.out.println("visual vector is null");
             return;
         }
 
@@ -107,15 +107,16 @@ public class VectorHoverDetailsController implements Initializable {
 
         // if not null put vector type as title, otherwise put placeholder text
         String title =  visualVector.getVectorType().getName();
-        String vectorComponents = String.format("Vector Components: <%.2f, %.2f>", x, y);
-        String vectorMagnitude = String.format("Vector Magnitude: %.2f", magnitude);
+        String unit = Config.units.get(visualVector.getVectorType());
+        String vectorComponents = String.format("Vector Components: [%.2f, %.2f] %s", x, y, unit);
+        String vectorMagnitude = String.format("Vector Magnitude: %.2f %s", magnitude, unit);
 
         vectorTitleLabel.setText(title);
-        vectorComponentsLabel.setText(String.format("Vector Components: <%.2f, %.2f>", x, y));
-        vectorMagnitudeLabel.setText(String.format("Vector Magnitude: %.2f", magnitude));
+        vectorComponentsLabel.setText(vectorComponents);
+        vectorMagnitudeLabel.setText(vectorMagnitude);
 
         if (magnitude == 0.0) {
-            vectorAngleLabel.setText("Vector Angle: undefined");
+            vectorAngleLabel.setText("Vector Angle: N/A");
         } else {
             double angleInDegrees = Math.toDegrees(Math.atan2(y, x));
             vectorAngleLabel.setText(String.format("Vector Angle: %.2f", angleInDegrees));
