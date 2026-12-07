@@ -131,10 +131,8 @@ public class VectorHoverDetailsController implements Initializable {
         }
 
         // if it's a force vector, we get the order
-        if (visualVector.getVectorType() == VectorType.FORCE && visualVector.getOrder() > 0) {
-            vectorORderInListLabel.setText("Order in Force Vector list: " + visualVector.getOrder());
-        } else {
-            vectorORderInListLabel.setText("Order in Force Vector list: N/A");
-        }
+        vectorORderInListLabel.setText(String.format("Order in Vector list: %s",
+                visualVector.getOrder() > 0 ? visualVector.getOrder() : "N/A"
+        ));
     }
 }
