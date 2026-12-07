@@ -74,11 +74,11 @@ public class CalculatorController implements Initializable {
     @FXML
     private CheckBox darkModeToggleCheckBox;
 
-    // Properties
+    // Controller Properties
     public boolean netResultIsSelected;
     public SolverType solverType = SolverType.NET_ACCELERATION;
 
-    // Cached References
+    // Cached Controller References
     private VBox hoverDetailsRoot;
     private VectorHoverDetailsController hoverDetailsController;
 
@@ -179,6 +179,12 @@ public class CalculatorController implements Initializable {
         });
     }
 
+    /**
+     * The action handler for the "Add" button. This handler adds a corresponding vector (acceleration/force)
+     * to the vector list view and the FreeBodyLogic class and updates the orders of all the current vectors.
+     * @param actionEvent The action event
+     * @throws IOException
+     */
     @FXML
     private void onActionAddButton(ActionEvent actionEvent) throws IOException {
         String xString = xForceVectorTextField.getText();
@@ -204,6 +210,12 @@ public class CalculatorController implements Initializable {
         updateVectorOrders();
     }
 
+    /**
+     * The action handler for the "Remove" button. This handler removes the selected vector (acceleration/force)
+     * from the vector list view and the FreeBodyLogic class and updates the orders of all the current vectors.
+     * @param actionEvent The action event
+     * @throws IOException
+     */
     @FXML
     private void onActionRemoveButton(ActionEvent actionEvent) {
         int selectedIdx = vectorListView.getSelectionModel().getSelectedIndex();
@@ -227,11 +239,23 @@ public class CalculatorController implements Initializable {
         updateVectorOrders();
     }
 
+    /**
+     * The action handler for the "Reset" button. This handler calls the existing "reset()" method which
+     * is also called during other states like importing and changing solver type.
+     * @param actionEvent The action event
+     * @throws IOException
+     */
     @FXML
     private void onActionResetButton(ActionEvent actionEvent) {
         reset();
     }
 
+    /**
+     * The action handler for the "Dark Mode Toggle" check box. This handler updates all UI components
+     * to use dark-themed colors according to CSS files.
+     * @param actionEvent The action event
+     * @throws IOException
+     */
     @FXML
     private void onActionDarkModeToggleCheckBox(ActionEvent actionEvent) {
         if (darkModeToggleCheckBox.isSelected()) {
@@ -246,6 +270,11 @@ public class CalculatorController implements Initializable {
         }
     }
 
+    /**
+     * The action handler for the "Info" button. This handler displays the information dialog.
+     * @param actionEvent The action event
+     * @throws IOException
+     */
     @FXML
     public void onActionInfoButton(ActionEvent actionEvent) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -263,8 +292,14 @@ public class CalculatorController implements Initializable {
         alert.showAndWait();
     }
 
+    /**
+     * The action handler for the "Solve For:" Combo Box. This handler displays switches the solver type
+     * for the calculat between "Net Acceleration" and "Net Force".
+     * @param actionEvent The action event
+     * @throws IOException
+     */
     @FXML
-    private void onActionSolveForComboBox(ActionEvent event) {
+    private void onActionSolveForComboBox(ActionEvent actionEvent) {
         String selectedSolver = solveForComboBox.getValue();
         SolverType newSolverType = SolverType.fromName(selectedSolver);
 
@@ -293,11 +328,23 @@ public class CalculatorController implements Initializable {
         netResultCheckBox.setText(netResultText);
     }
 
+    /**
+     * The action handler for the "Import" button. This handler calls on the ImportExportManager
+     * to import a file.
+     * @param actionEvent The action event
+     * @throws IOException
+     */
     @FXML
     private void onActionImportButton(ActionEvent actionEvent) {
         ImportExportManager.importFile();
     }
 
+    /**
+     * The action handler for the "Export" button. This handler calls on the ImportExportManager
+     * to import a file.
+     * @param actionEvent The action event
+     * @throws IOException
+     */
     @FXML
     private void onActionExportButton(ActionEvent actionEvent) {
         ImportExportManager.exportFile();

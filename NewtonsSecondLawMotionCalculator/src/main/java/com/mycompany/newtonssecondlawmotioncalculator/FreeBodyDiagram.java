@@ -21,7 +21,7 @@ public class FreeBodyDiagram {
     private static CalculatorController calculatorController;
     private static Pane output;
     public static ObservableList<Pane> arrowNodes = FXCollections.observableList(new ArrayList<>());
-    @Getter private static double newtonPixelRatio;
+    @Getter private static double unitPixelRatio;
     private static VisualVector netAccelerationVisualVector;
     private static VisualVector netForceVisualVector;
     @Getter private static VisualVector componentVectorX;
@@ -43,6 +43,11 @@ public class FreeBodyDiagram {
         componentVectorY.getArrowRoot().setMouseTransparent(true);
     }
 
+    /**
+     * Renders the arrow of the corresponding visual vector according to the unit-pixel ratio.
+     * Moreover, this renders the net result vector depending on solver type if it is passed in.
+     * @param visualVector The visual vector to render
+     */
     public static void renderArrow(VisualVector visualVector) {
         // Determine if visual vector is the solved result vector
         SolverType solverType = calculatorController.getSolverType();
@@ -52,18 +57,15 @@ public class FreeBodyDiagram {
                 : VectorType.NET_FORCE;
         boolean isSolvedVector = (visualVector.getVectorType() == solvedVectorType);
 
-        // Get corresponding input vectors to render
-        List<Vector2d> totalInputVectors = (solverType == SolverType.NET_ACCELERATION)
-                ? FreeBodyLogic.getTotalForceVectors()
-                : FreeBodyLogic.getTotalAccelerationVectors();
-        newtonPixelRatio = Calculator.calculateUnitToPixelRatio(totalInputVectors);
+        // Recalculate the unit-pixel ratio depending on the solver type's inpu vectors
+        unitPixelRatio = FreeBodyLogic.getUnitPixelRatio();
 
-        if (newtonPixelRatio <= 0 || (isSolvedVector && FreeBodyLogic.getMass() <= 0)) {
+        if (unitPixelRatio <= 0 || (isSolvedVector && FreeBodyLogic.getMass() <= 0)) {
             output.getChildren().remove(visualVector.getArrowRoot());
             return;
         }
 
-        Vector2d pixelVector = Calculator.convertToPixelLength(newtonPixelRatio, visualVector.getVector());
+        Vector2d pixelVector = Calculator.convertToPixelLength(unitPixelRatio, visualVector.getVector());
 
         // If we are rendering the solved result vector then we use the cover ratio
         if (isSolvedVector) {

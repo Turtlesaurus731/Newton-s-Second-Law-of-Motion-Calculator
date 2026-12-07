@@ -1,7 +1,9 @@
 package com.mycompany.newtonssecondlawmotioncalculator;
 
+import javafx.scene.layout.Pane;
 import org.joml.Vector2d;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -45,6 +47,11 @@ public class Calculator {
         return new Vector2d(netForceVector).div(mass);
     }
 
+    /**
+     * Calculates the resultant net vector given a list of vectors
+     * @param vectors The list of vectors to find the net vector of
+     * @return The net vector
+     */
     private static Vector2d calculateNetVector(List<Vector2d> vectors) {
         Vector2d netVector = new Vector2d();
         vectors.forEach(netVector::add);
@@ -58,8 +65,6 @@ public class Calculator {
      */
     public static double calculateUnitToPixelRatio(List<Vector2d> totalInputVectors) {
         if (totalInputVectors == null || totalInputVectors.isEmpty()) {
-            // TODO: Think of using exceptions
-            System.out.println("No input vectors provided to calculate ratio");
             return -1;
         }
 

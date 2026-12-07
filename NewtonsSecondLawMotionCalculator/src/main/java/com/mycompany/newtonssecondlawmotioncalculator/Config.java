@@ -16,7 +16,7 @@ public class Config {
     // Vector color themes map depending on whether dark theme is on or not
     public static final Map<Boolean, Map<VectorType, Color>> vectorTypeToColor = new HashMap<>() {
         {
-            // Light Mode Color Scheme
+            // Light Mode Colors
             put(false, new HashMap<>() {
                 {
                     put(VectorType.FORCE, Color.BLACK);
@@ -26,7 +26,7 @@ public class Config {
                 }
             });
 
-            // Dark Mode Color Scheme
+            // Dark Mode Colors
             put(true, new HashMap<>() {
                 {
                     put(VectorType.FORCE, Color.LIGHTGRAY);
