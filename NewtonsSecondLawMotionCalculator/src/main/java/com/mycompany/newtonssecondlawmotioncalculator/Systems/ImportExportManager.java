@@ -1,5 +1,9 @@
-package com.mycompany.newtonssecondlawmotioncalculator;
+package com.mycompany.newtonssecondlawmotioncalculator.Systems;
 
+import com.mycompany.newtonssecondlawmotioncalculator.App;
+import com.mycompany.newtonssecondlawmotioncalculator.Controllers.CalculatorController;
+import com.mycompany.newtonssecondlawmotioncalculator.Enums.SolverType;
+import com.mycompany.newtonssecondlawmotioncalculator.Enums.VectorType;
 import javafx.scene.control.ListView;
 import javafx.stage.FileChooser;
 import org.joml.Vector2d;
@@ -172,18 +176,20 @@ public class ImportExportManager {
             // Create visual vector
             try {
                 String uuid = UUID.randomUUID().toString();
+                VectorType vectorType = (calculatorController.getSolverType() == SolverType.NET_ACCELERATION)
+                        ? VectorType.FORCE : VectorType.ACCELERATION;
 
                 VisualVector visualVector = new VisualVector(
                         uuid,
                         forceVector,
-                        VectorType.FORCE
+                        vectorType
                 );
 
                 FreeBodyLogic.getVisualVectors().put(visualVector.getUuid(), visualVector);
-                
-                switch (calculatorController.getSolverType()) {
-                    case SolverType.NET_ACCELERATION -> FreeBodyLogic.setForceVector(uuid, visualVector.getVector());
-                    case SolverType.NET_FORCE -> FreeBodyLogic.setAccelerationVector(uuid, visualVector.getVector());
+
+                switch (vectorType) {
+                    case VectorType.FORCE -> FreeBodyLogic.setForceVector(uuid, visualVector.getVector());
+                    case VectorType.ACCELERATION -> FreeBodyLogic.setAccelerationVector(uuid, visualVector.getVector());
                 }
 
                 vectorListView.getItems().add(visualVector);

@@ -1,4 +1,6 @@
 package com.mycompany.newtonssecondlawmotioncalculator;
+import com.mycompany.newtonssecondlawmotioncalculator.Controllers.CalculatorController;
+import com.mycompany.newtonssecondlawmotioncalculator.Util.Calculator;
 import javafx.scene.layout.Pane;
 import org.joml.Vector2d;
 import org.junit.jupiter.api.DisplayName;

@@ -1,5 +1,8 @@
-package com.mycompany.newtonssecondlawmotioncalculator;
+package com.mycompany.newtonssecondlawmotioncalculator.Systems;
 
+import com.mycompany.newtonssecondlawmotioncalculator.App;
+import com.mycompany.newtonssecondlawmotioncalculator.Enums.SolverType;
+import com.mycompany.newtonssecondlawmotioncalculator.Util.Calculator;
 import lombok.Getter;
 import org.joml.Vector2d;
 
