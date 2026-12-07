@@ -8,7 +8,6 @@ import javafx.scene.layout.VBox;
 import org.joml.Vector2d;
 
 import java.net.URL;
-import java.util.HashMap;
 import java.util.ResourceBundle;
 
 /**

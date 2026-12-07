@@ -4,7 +4,6 @@ import javafx.scene.paint.Color;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Vector;
 
 /**
  * Config Utility Class containing useful constants

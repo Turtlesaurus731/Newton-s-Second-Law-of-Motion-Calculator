@@ -1,8 +1,6 @@
 package com.mycompany.newtonssecondlawmotioncalculator;
 
-import javafx.collections.ObservableList;
 import javafx.scene.control.ListView;
-import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
 import org.joml.Vector2d;
 

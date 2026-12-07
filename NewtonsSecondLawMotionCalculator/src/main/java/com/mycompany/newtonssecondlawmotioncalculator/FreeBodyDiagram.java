@@ -2,20 +2,14 @@ package com.mycompany.newtonssecondlawmotioncalculator;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
-import javafx.scene.shape.Line;
 import lombok.Getter;
-import org.joml.Random;
 import org.joml.Vector2d;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 /**
  * FreeBodyDiagram Utility Class which handles rendering

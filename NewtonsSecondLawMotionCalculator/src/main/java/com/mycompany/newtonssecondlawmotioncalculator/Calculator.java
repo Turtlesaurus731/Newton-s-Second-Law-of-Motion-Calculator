@@ -1,11 +1,7 @@
 package com.mycompany.newtonssecondlawmotioncalculator;
 
-import javafx.scene.layout.Pane;
 import org.joml.Vector2d;
 
-import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 /**
