@@ -33,6 +33,7 @@ public class App extends Application {
         scene = new Scene(root);
         stage.setTitle("Force Vector Calculator");
         stage.setScene(scene);
+        stage.setResizable(false);
         stage.show();
     }
 

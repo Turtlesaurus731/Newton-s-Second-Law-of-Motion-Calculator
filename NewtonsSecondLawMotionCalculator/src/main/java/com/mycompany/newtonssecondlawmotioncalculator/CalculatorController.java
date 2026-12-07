@@ -249,7 +249,7 @@ public class CalculatorController implements Initializable {
     @FXML
     public void onActionInfoButton(ActionEvent actionEvent) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("INFO");
+        alert.setTitle("Information");
         alert.setHeaderText(null);
 
         try {
@@ -335,5 +335,7 @@ public class CalculatorController implements Initializable {
                 visualVector.setOrder(i + 1);
             }
         }
+
+        vectorListView.refresh();
     }
 }
