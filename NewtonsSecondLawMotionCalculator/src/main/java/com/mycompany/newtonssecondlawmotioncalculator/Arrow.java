@@ -15,9 +15,9 @@ import javafx.scene.shape.Polygon;
 import lombok.Getter;
 
 /**
- * FXML Controller class
+ * FXML Controller Class for vector arrow
  *
- * @author danie
+ * @author Daniel Haddadeen (2588731)
  */
 public class Arrow implements Initializable {
 

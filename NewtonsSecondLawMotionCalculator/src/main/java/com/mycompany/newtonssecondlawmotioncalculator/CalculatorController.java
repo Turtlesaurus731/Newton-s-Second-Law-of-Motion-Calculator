@@ -28,9 +28,9 @@ import org.joml.Vector2d;
 import javax.swing.*;
 
 /**
- * FXML Controller class
+ * FXML Controller Class for the Calculator Scene
  *
- * @author HP
+ * @author Enzo Savaris (2542066), Daniel Haddadeen (2588731), Patrick Huy The Tran (2584955)
  */
 @Getter
 public class CalculatorController implements Initializable {

@@ -32,6 +32,11 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.Vector;
 
+/**
+ * VisualVector utility class that handles listeners for the vectors, animations and rendering
+ *
+ * @author Daniel Haddadeen (2588731), Patrick Huy The Tran (2584955)
+ */
 @Getter
 public class VisualVector {
     private String uuid;

@@ -11,6 +11,11 @@ import java.net.URL;
 import java.util.HashMap;
 import java.util.ResourceBundle;
 
+/**
+ * ImportExporterManager utility class
+ *
+ * @author Patrick Huy The Tran (2584955), Enzo Savaris (2542066)
+ */
 public class VectorHoverDetailsController implements Initializable {
 
     @FXML

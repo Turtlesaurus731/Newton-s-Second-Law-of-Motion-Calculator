@@ -8,6 +8,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Calculator Utility Class
+ *
+ * @author Daniel Haddadeen (2588731)
+ */
 public class Calculator {
     /**
      * Calculates the net force vector given a multitude of force vectors

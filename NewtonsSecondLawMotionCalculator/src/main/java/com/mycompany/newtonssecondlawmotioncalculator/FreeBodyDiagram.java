@@ -17,6 +17,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * FreeBodyDiagram Utility Class which handles rendering
+ *
+ * @author Daniel Haddadeen (2588731), Enzo Savaris (2542066)
+ */
 public class FreeBodyDiagram {
     private static CalculatorController calculatorController;
     private static Pane output;

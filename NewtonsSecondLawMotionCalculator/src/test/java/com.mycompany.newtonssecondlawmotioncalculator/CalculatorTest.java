@@ -9,7 +9,11 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-
+/**
+ * Unit Tests for Calculator Utility Class
+ *
+ * @author Enzo Savaris (2542066)
+ */
 public class CalculatorTest {
     @Test
     @DisplayName("assertEquals: (1, 1) -> equal")
