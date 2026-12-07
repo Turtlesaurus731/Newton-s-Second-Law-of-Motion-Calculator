@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package com.mycompany.newtonssecondlawmotioncalculator;
 
 import java.net.URL;
@@ -15,9 +11,9 @@ import javafx.scene.shape.Polygon;
 import lombok.Getter;
 
 /**
- * FXML Controller class
+ * FXML Controller Class for vector arrow
  *
- * @author danie
+ * @author Daniel Haddadeen (2588731)
  */
 public class Arrow implements Initializable {
 
@@ -39,6 +35,13 @@ public class Arrow implements Initializable {
         arrowLine.startXProperty().addListener(obs -> updateArrowHead());
     }
 
+    /**
+     * Sets the new points the arrow should be positioned in. Updates the direction of the arrow head as well
+     * @param startX The starting X position of the arrow
+     * @param endX The ending X position of the arrow
+     * @param startY The starting Y position of the arrow
+     * @param endY The ending Y position of the arrow
+     */
     public void setPoints(double startX, double endX, double startY, double endY) {
         arrowLine.setStartX(startX);
         arrowLine.setEndX(endX);
@@ -48,11 +51,19 @@ public class Arrow implements Initializable {
         updateArrowHead();
     }
 
+    /**
+     * Updates the color of all the components of the arrow
+     * @param color The color to set the components of the arrow to
+     */
     public void setColor(Color color) {
         arrowLine.setStroke(color);
         arrowHead.setFill(color);
     }
 
+    /**
+     * Updates the direction the arrow head is pointing in depending on the angle the starting position
+     * and ending position are in.
+     */
     public void updateArrowHead() {
         double startX = arrowLine.getStartX();
         double endX = arrowLine.getEndX();
@@ -73,6 +84,10 @@ public class Arrow implements Initializable {
         arrowHead.getPoints().setAll(tipX, tipY, x1, y1, x2, y2);
     }
 
+    /**
+     * Sets the length of the arrow head
+     * @param arrowHeadLength The length of the arrow head
+     */
     public void setArrowHeadLength(double arrowHeadLength) {
         this.arrowHeadLength = arrowHeadLength;
         updateArrowHead();

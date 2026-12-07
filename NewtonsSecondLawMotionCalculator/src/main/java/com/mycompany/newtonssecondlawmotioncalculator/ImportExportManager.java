@@ -1,14 +1,17 @@
 package com.mycompany.newtonssecondlawmotioncalculator;
 
-import javafx.collections.ObservableList;
 import javafx.scene.control.ListView;
-import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
 import org.joml.Vector2d;
 
 import java.io.*;
 import java.util.*;
 
+/**
+ * ImportExporterManager utility class
+ *
+ * @author Daniel Haddadeen (2588731)
+ */
 public class ImportExportManager {
     private static CalculatorController calculatorController;
 
@@ -20,6 +23,9 @@ public class ImportExportManager {
         calculatorController = App.getCalculatorController();
     }
 
+    /**
+     * Imports the selected calculations .csv file into the calculator
+     */
     public static void importFile() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Select a file to import");
@@ -73,6 +79,9 @@ public class ImportExportManager {
         }
     }
 
+    /**
+     * Exports the calculations in the calculator to the computer as a .csv file
+     */
     public static void exportFile() {
         FileChooser fileSaver = new FileChooser();
         fileSaver.setTitle("Select a location to export the file");

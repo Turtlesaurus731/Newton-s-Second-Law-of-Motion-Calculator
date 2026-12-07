@@ -5,6 +5,11 @@ import org.joml.Vector2d;
 
 import java.util.*;
 
+/**
+ * FreeBodyLogic container & utility class that does calculations and stores values
+ *
+ * @author Daniel Haddadeen (2588731)
+ */
 public class FreeBodyLogic {
     @Getter private static Map<String, VisualVector> visualVectors = new HashMap<>();
     @Getter private static Map<String, Vector2d> forceVectors = new HashMap<>();

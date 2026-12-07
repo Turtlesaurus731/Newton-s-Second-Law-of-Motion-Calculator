@@ -4,8 +4,12 @@ import javafx.scene.paint.Color;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Vector;
 
+/**
+ * Config Utility Class containing useful constants
+ *
+ * @author Daniel Haddadeen (2588731)
+ */
 public class Config {
     // How much of the half-canvas the maximum vector covers in %
     public static final double MAX_VECTOR_COVERAGE = 0.90;
@@ -16,7 +20,7 @@ public class Config {
     // Vector color themes map depending on whether dark theme is on or not
     public static final Map<Boolean, Map<VectorType, Color>> vectorTypeToColor = new HashMap<>() {
         {
-            // Light Mode Color Scheme
+            // Light Mode Colors
             put(false, new HashMap<>() {
                 {
                     put(VectorType.FORCE, Color.BLACK);
@@ -26,7 +30,7 @@ public class Config {
                 }
             });
 
-            // Dark Mode Color Scheme
+            // Dark Mode Colors
             put(true, new HashMap<>() {
                 {
                     put(VectorType.FORCE, Color.LIGHTGRAY);

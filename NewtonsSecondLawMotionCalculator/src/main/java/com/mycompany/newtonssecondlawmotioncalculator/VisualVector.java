@@ -4,18 +4,14 @@ import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
-import javafx.animation.TranslateTransition;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ListView;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -30,8 +26,12 @@ import org.joml.Vector2d;
 import java.io.IOException;
 import java.util.Map;
 import java.util.UUID;
-import java.util.Vector;
 
+/**
+ * VisualVector utility class that handles listeners for the vectors, animations and rendering
+ *
+ * @author Daniel Haddadeen (2588731), Patrick Huy The Tran (2584955)
+ */
 @Getter
 public class VisualVector {
     private String uuid;

@@ -2,6 +2,11 @@ package com.mycompany.newtonssecondlawmotioncalculator;
 
 import lombok.Getter;
 
+/**
+ * VectorType enum that determines the vector type of specified visual vector
+ *
+ * @author Daniel Haddadeen (2588731)
+ */
 public enum VectorType {
     NET_ACCELERATION("Net Acceleration"),
     NET_FORCE("Net Force"),

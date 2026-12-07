@@ -2,6 +2,11 @@ package com.mycompany.newtonssecondlawmotioncalculator;
 
 import lombok.Getter;
 
+/**
+ * SolverType enum that determines which net vector is being solved for
+ *
+ * @author Daniel Haddadeen (2588731)
+ */
 public enum SolverType {
     NET_ACCELERATION("Net Acceleration"),
     NET_FORCE("Net Force");
