@@ -299,7 +299,7 @@ public class CalculatorController implements Initializable {
         alert.setHeaderText(null);
 
         try {
-            HBox loadedInfoContent = FXMLLoader.load(getClass().getResource("information.fxml"));
+            HBox loadedInfoContent = FXMLLoader.load(getClass().getResource("/com/mycompany/newtonssecondlawmotioncalculator/information.fxml"));
             alert.getDialogPane().setExpandableContent(loadedInfoContent);
         } catch (IOException e) {
             throw new RuntimeException(e);
