@@ -1,5 +1,9 @@
-package com.mycompany.newtonssecondlawmotioncalculator;
+package com.mycompany.newtonssecondlawmotioncalculator.Controllers;
 
+import com.mycompany.newtonssecondlawmotioncalculator.App;
+import com.mycompany.newtonssecondlawmotioncalculator.Util.Config;
+import com.mycompany.newtonssecondlawmotioncalculator.Enums.VectorType;
+import com.mycompany.newtonssecondlawmotioncalculator.Systems.VisualVector;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;

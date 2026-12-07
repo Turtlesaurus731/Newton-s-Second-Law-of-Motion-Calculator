@@ -1,10 +1,17 @@
-package com.mycompany.newtonssecondlawmotioncalculator;
+package com.mycompany.newtonssecondlawmotioncalculator.Controllers;
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.*;
 import java.util.function.UnaryOperator;
 
+import com.mycompany.newtonssecondlawmotioncalculator.*;
+import com.mycompany.newtonssecondlawmotioncalculator.Enums.SolverType;
+import com.mycompany.newtonssecondlawmotioncalculator.Enums.VectorType;
+import com.mycompany.newtonssecondlawmotioncalculator.Systems.FreeBodyDiagram;
+import com.mycompany.newtonssecondlawmotioncalculator.Systems.FreeBodyLogic;
+import com.mycompany.newtonssecondlawmotioncalculator.Systems.ImportExportManager;
+import com.mycompany.newtonssecondlawmotioncalculator.Systems.VisualVector;
 import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -19,12 +26,9 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Polygon;
-import javafx.scene.shape.Shape;
 import javafx.util.converter.DoubleStringConverter;
 import lombok.Getter;
 import org.joml.Vector2d;
-
-import javax.swing.*;
 
 /**
  * FXML Controller Class for the Calculator Scene

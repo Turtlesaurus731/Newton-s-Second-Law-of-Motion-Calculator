@@ -1,5 +1,11 @@
-package com.mycompany.newtonssecondlawmotioncalculator;
+package com.mycompany.newtonssecondlawmotioncalculator.Systems;
 
+import com.mycompany.newtonssecondlawmotioncalculator.App;
+import com.mycompany.newtonssecondlawmotioncalculator.Controllers.CalculatorController;
+import com.mycompany.newtonssecondlawmotioncalculator.Controllers.VectorHoverDetailsController;
+import com.mycompany.newtonssecondlawmotioncalculator.Enums.VectorType;
+import com.mycompany.newtonssecondlawmotioncalculator.Util.Arrow;
+import com.mycompany.newtonssecondlawmotioncalculator.Util.Config;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;

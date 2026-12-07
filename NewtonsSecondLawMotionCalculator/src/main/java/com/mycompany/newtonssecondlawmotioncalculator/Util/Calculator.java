@@ -1,5 +1,7 @@
-package com.mycompany.newtonssecondlawmotioncalculator;
+package com.mycompany.newtonssecondlawmotioncalculator.Util;
 
+import com.mycompany.newtonssecondlawmotioncalculator.App;
+import com.mycompany.newtonssecondlawmotioncalculator.Controllers.CalculatorController;
 import org.joml.Vector2d;
 
 import java.util.List;

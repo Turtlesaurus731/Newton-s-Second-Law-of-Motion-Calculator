@@ -1,4 +1,4 @@
-package com.mycompany.newtonssecondlawmotioncalculator;
+package com.mycompany.newtonssecondlawmotioncalculator.Util;
 
 import java.net.URL;
 import java.util.ResourceBundle;

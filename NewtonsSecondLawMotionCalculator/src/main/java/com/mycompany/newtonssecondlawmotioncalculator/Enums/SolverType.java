@@ -1,4 +1,4 @@
-package com.mycompany.newtonssecondlawmotioncalculator;
+package com.mycompany.newtonssecondlawmotioncalculator.Enums;
 
 import lombok.Getter;
 

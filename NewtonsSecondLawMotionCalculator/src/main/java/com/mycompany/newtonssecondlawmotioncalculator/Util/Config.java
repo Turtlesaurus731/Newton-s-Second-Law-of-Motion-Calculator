@@ -1,5 +1,6 @@
-package com.mycompany.newtonssecondlawmotioncalculator;
+package com.mycompany.newtonssecondlawmotioncalculator.Util;
 
+import com.mycompany.newtonssecondlawmotioncalculator.Enums.VectorType;
 import javafx.scene.paint.Color;
 
 import java.util.HashMap;
