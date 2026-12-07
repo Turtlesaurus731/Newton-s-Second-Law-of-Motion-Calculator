@@ -206,7 +206,7 @@ public class CalculatorTest {
     }
 
     @Test
-    @DisplayName("calculateUnitPixelRatio: ([3,4], [5,3], [7,4]) -> (3, -4)")
+    @DisplayName("calculateUnitPixelRatio: ([(3, 4), (5, 3), (7, 4)]) -> 27.908")
     void testCalculateUnitPixelRatio1() {
         try {
             createCalculatorController();
@@ -222,6 +222,40 @@ public class CalculatorTest {
 
         double actual = Calculator.calculateUnitToPixelRatio(vectors);
         double expected = 27.908;
+
+        assertEquals(expected, actual, 0.01);
+    }
+
+    @Test
+    @DisplayName("calculateUnitPixelRatio: ([3, 4]) -> 45.0")
+    void testCalculateUnitPixelRatio2() {
+        try {
+            createCalculatorController();
+        } catch (Exception e) {
+            // Ignored
+        }
+
+        List<Vector2d> vectors = new ArrayList<>(List.of(new Vector2d(3,4)));
+
+        double actual = Calculator.calculateUnitToPixelRatio(vectors);
+        double expected = 45.0;
+
+        assertEquals(expected, actual, 0.01);
+    }
+
+    @Test
+    @DisplayName("calculateUnitPixelRatio: ([(0, 0)]) -> -1")
+    void testCalculateUnitPixelRatio3() {
+        try {
+            createCalculatorController();
+        } catch (Exception e) {
+            // Ignored
+        }
+
+        List<Vector2d> vectors = new ArrayList<>(List.of(new Vector2d(0,0)));
+
+        double actual = Calculator.calculateUnitToPixelRatio(vectors);
+        double expected = -1;
 
         assertEquals(expected, actual, 0.01);
     }
