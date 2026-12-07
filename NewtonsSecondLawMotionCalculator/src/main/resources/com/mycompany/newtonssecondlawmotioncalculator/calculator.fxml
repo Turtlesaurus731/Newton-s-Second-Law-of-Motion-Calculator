@@ -31,10 +31,10 @@
                   </Label>
                   <Group fx:id="outputAxes">
                      <children>
-                        <Line fx:id="yAxis" endX="250.0" startX="250.0" startY="500.0" stroke="#dddddd" />
-                        <Line endY="250.0" startX="500.0" startY="250.0" stroke="#dddddd" fx:id="xAxis" />
-                        <Polygon fx:id="yAxisArrow" fill="#dddddd" layoutX="250.0" layoutY="58.0" points="-9.0, -36.0, 9.0, -36.0, 0.0, -60.0" stroke="BLACK" strokeType="INSIDE" />
-                        <Polygon fill="#dddddd" layoutX="10.0" layoutY="298.0" points="-9.0, -36.0, 9.0, -36.0, 0.0, -60.0" rotate="270.0" stroke="BLACK" strokeType="INSIDE" fx:id="xAxisArrow" />
+                        <Line endX="250.0" startX="250.0" startY="500.0" stroke="#dddddd" />
+                        <Line endY="250.0" startX="500.0" startY="250.0" stroke="#dddddd" />
+                        <Polygon fill="#dddddd" layoutX="250.0" layoutY="58.0" points="-9.0, -36.0, 9.0, -36.0, 0.0, -60.0" stroke="BLACK" strokeType="INSIDE" />
+                        <Polygon fill="#dddddd" layoutX="10.0" layoutY="298.0" points="-9.0, -36.0, 9.0, -36.0, 0.0, -60.0" rotate="270.0" stroke="BLACK" strokeType="INSIDE" />
                      </children>
                   </Group>
                </children></Pane>
