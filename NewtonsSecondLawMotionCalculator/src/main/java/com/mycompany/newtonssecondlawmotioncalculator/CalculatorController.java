@@ -13,6 +13,7 @@ import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
@@ -21,6 +22,8 @@ import javafx.scene.layout.HBox;
 import javafx.event.ActionEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Line;
+import javafx.scene.shape.Polygon;
 import javafx.util.converter.DoubleStringConverter;
 import lombok.Getter;
 import org.joml.Vector2d;
@@ -73,6 +76,16 @@ public class CalculatorController implements Initializable {
     private ComboBox<String> solveForComboBox;
     @FXML
     private CheckBox darkModeToggleCheckBox;
+    @FXML
+    private Line xAxis;
+    @FXML
+    private Polygon xAxisArrow;
+    @FXML
+    private Line yAxis;
+    @FXML
+    private Polygon yAxisArrow;
+    @FXML
+    private Group outputAxes;
 
     // Properties
     public boolean netResultIsSelected;
