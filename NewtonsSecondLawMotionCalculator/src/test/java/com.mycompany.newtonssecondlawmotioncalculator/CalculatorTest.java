@@ -1,8 +1,11 @@
 package com.mycompany.newtonssecondlawmotioncalculator;
+import javafx.scene.layout.Pane;
 import org.joml.Vector2d;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -15,6 +18,27 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * @author Enzo Savaris (2542066)
  */
 public class CalculatorTest {
+    /**
+     * Creates a temporary calculatorController obj to be used in tests with output width 500x500 px
+     * @throws Exception
+     */
+    private static void createCalculatorController() throws Exception {
+        if (App.getCalculatorController() != null) {
+            return;
+        }
+
+        CalculatorController controller = new CalculatorController();
+        Pane outputPane = new Pane();
+        outputPane.setPrefWidth(500);
+        outputPane.resize(500, 500);
+
+        Field outputField = CalculatorController.class.getDeclaredField("output");
+        outputField.setAccessible(true);
+        outputField.set(controller, outputPane);
+
+        App.calculatorController = controller;
+    }
+
     @Test
     @DisplayName("assertEquals: (1, 1) -> equal")
     public void testJunitJupiter() {
@@ -183,6 +207,61 @@ public class CalculatorTest {
 
         assertEquals(expected.x, actual.x);
         assertEquals(expected.y, actual.y);
+    }
+
+    @Test
+    @DisplayName("calculateUnitPixelRatio: ([(3, 4), (5, 3), (7, 4)]) -> 27.908")
+    void testCalculateUnitPixelRatio1() {
+        try {
+            createCalculatorController();
+        } catch (Exception e) {
+            // Ignored
+        }
+
+        List<Vector2d> vectors = new ArrayList<>(List.of(
+                new Vector2d(3,4),
+                new Vector2d(5,3),
+                new Vector2d(7,4)
+        ));
+
+        double actual = Calculator.calculateUnitToPixelRatio(vectors);
+        double expected = 27.908;
+
+        assertEquals(expected, actual, 0.01);
+    }
+
+    @Test
+    @DisplayName("calculateUnitPixelRatio: ([3, 4]) -> 45.0")
+    void testCalculateUnitPixelRatio2() {
+        try {
+            createCalculatorController();
+        } catch (Exception e) {
+            // Ignored
+        }
+
+        List<Vector2d> vectors = new ArrayList<>(List.of(new Vector2d(3,4)));
+
+        double actual = Calculator.calculateUnitToPixelRatio(vectors);
+        double expected = 45.0;
+
+        assertEquals(expected, actual, 0.01);
+    }
+
+    @Test
+    @DisplayName("calculateUnitPixelRatio: ([(0, 0)]) -> -1")
+    void testCalculateUnitPixelRatio3() {
+        try {
+            createCalculatorController();
+        } catch (Exception e) {
+            // Ignored
+        }
+
+        List<Vector2d> vectors = new ArrayList<>(List.of(new Vector2d(0,0)));
+
+        double actual = Calculator.calculateUnitToPixelRatio(vectors);
+        double expected = -1;
+
+        assertEquals(expected, actual, 0.01);
     }
 
     @Test
