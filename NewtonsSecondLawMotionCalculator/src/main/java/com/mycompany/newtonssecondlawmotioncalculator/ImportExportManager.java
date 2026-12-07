@@ -113,8 +113,8 @@ public class ImportExportManager {
         List<VisualVector> vectorsList = calculatorController.getVectorListView().getItems();
 
         for (int i = 0; i < vectorsList.size(); i++) {
-            VisualVector forceVisualVector = vectorsList.get(i);
-            Vector2d forceVector = forceVisualVector.getVector();
+            VisualVector visualVector = vectorsList.get(i);
+            Vector2d forceVector = visualVector.getVector();
             lineString.append(String.format("%.2f;%.2f", forceVector.x(), forceVector.y()));
 
             if (i != vectorsList.size() - 1) {
@@ -173,16 +173,20 @@ public class ImportExportManager {
             try {
                 String uuid = UUID.randomUUID().toString();
 
-                VisualVector forceVisualVector = new VisualVector(
+                VisualVector visualVector = new VisualVector(
                         uuid,
                         forceVector,
                         VectorType.FORCE
                 );
 
-                FreeBodyLogic.getVisualVectors().put(forceVisualVector.getUuid(), forceVisualVector);
-                FreeBodyLogic.setForceVector(uuid, forceVisualVector.getVector());
+                FreeBodyLogic.getVisualVectors().put(visualVector.getUuid(), visualVector);
+                
+                switch (calculatorController.getSolverType()) {
+                    case SolverType.NET_ACCELERATION -> FreeBodyLogic.setForceVector(uuid, visualVector.getVector());
+                    case SolverType.NET_FORCE -> FreeBodyLogic.setAccelerationVector(uuid, visualVector.getVector());
+                }
 
-                vectorListView.getItems().add(forceVisualVector);
+                vectorListView.getItems().add(visualVector);
                 calculatorController.updateVectorOrders();
             } catch (Exception e) {
                 // Ignored
