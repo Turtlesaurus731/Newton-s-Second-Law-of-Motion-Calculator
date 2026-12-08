@@ -42,6 +42,10 @@ public class VectorHoverDetailsController implements Initializable {
     @FXML
     private Label vectorTitleLabel;
 
+    /**
+     * Initializes the controller class. Loads the corresponding theme colors for
+     * the hover details
+     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         CalculatorController calculatorController = App.getCalculatorController();
@@ -53,7 +57,7 @@ public class VectorHoverDetailsController implements Initializable {
 
     /**
      * Switches the hover card stylesheet between dark and light and reapplies the css
-     * @param darkMode {true} to apply dark stylesheet & {false} to apply light stylesheet
+     * @param darkMode {true} to apply dark stylesheet and {false} to apply light stylesheet
      */
     public void setDarkMode(boolean darkMode) {
         if (rootHoverDetails == null) {
@@ -115,7 +119,7 @@ public class VectorHoverDetailsController implements Initializable {
 
         // if not null put vector type as title, otherwise put placeholder text
         String title =  visualVector.getVectorType().getName();
-        String unit = Config.units.get(visualVector.getVectorType());
+        String unit = Config.UNITS.get(visualVector.getVectorType());
         String vectorComponents = String.format("Vector Components: [%.2f, %.2f] %s", x, y, unit);
         String vectorMagnitude = String.format("Vector Magnitude: %.2f %s", magnitude, unit);
 

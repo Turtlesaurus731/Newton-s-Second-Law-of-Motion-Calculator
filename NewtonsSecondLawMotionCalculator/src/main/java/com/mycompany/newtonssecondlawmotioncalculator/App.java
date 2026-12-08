@@ -19,6 +19,8 @@ public class App extends Application {
 
     @Getter private static Stage stage;
     @Getter private static Scene scene;
+
+    // Cached reference for CalculatorController. This is used by various other classes for quick access.
     @Getter protected static CalculatorController calculatorController;
 
     @Override

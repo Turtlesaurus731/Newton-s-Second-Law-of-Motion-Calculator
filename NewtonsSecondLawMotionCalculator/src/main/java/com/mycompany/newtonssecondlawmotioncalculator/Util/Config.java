@@ -12,14 +12,24 @@ import java.util.Map;
  * @author Daniel Haddadeen (2588731)
  */
 public class Config {
-    // How much of the half-canvas the maximum vector covers in %
+    /**
+     * How much of the canvas the vectors will cover in length (in %, e.g: 0.90)
+     */
     public static final double MAX_VECTOR_COVERAGE = 0.90;
 
-    // How much of the net vector's length the net result visual vector will cover.
+    /**
+     * How much of the net input vector's length the net result visual vector will cover
+     * in length (in %, e.g: 0.50)
+     */
     public static final double RENDERED_RESULT_VECTOR_RATIO = 0.5;
 
+    /**
+     * The map of the vector colors according to the theme.
+     * First map is indexed with a boolean key (true -> Dark theme color set, False -> Light theme color set).
+     * Second map is indexed with the VectorType to obtain its corresponding color depending on theme.
+     */
     // Vector color themes map depending on whether dark theme is on or not
-    public static final Map<Boolean, Map<VectorType, Color>> vectorTypeToColor = new HashMap<>() {
+    public static final Map<Boolean, Map<VectorType, Color>> VECTOR_TYPE_TO_COLOR = new HashMap<>() {
         {
             // Light Mode Colors
             put(false, new HashMap<>() {
@@ -43,8 +53,12 @@ public class Config {
         }
     };
 
-    // Map for vector type to units
-    public static final Map<VectorType, String> units = new HashMap<>() {
+    /**
+     * The map of the units of each VectorType.
+     * Indexed using the VectorType as a key, the value is the unit in string.
+     */
+    // Map for vector type to UNITS
+    public static final Map<VectorType, String> UNITS = new HashMap<>() {
         {
             put(VectorType.NET_ACCELERATION, "m/s^2");
             put(VectorType.ACCELERATION, "m/s^2");
@@ -53,4 +67,8 @@ public class Config {
 
         }
     };
+
+    private Config() {
+        throw new Error("Config is a utility class. It cannot be instantiated");
+    }
 }

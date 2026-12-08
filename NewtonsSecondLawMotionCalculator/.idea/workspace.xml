@@ -6,7 +6,16 @@
   <component name="ChangeListManager">
     <list default="true" id="f6494bb3-9fec-48f8-aaee-adbd78d98e93" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/FreeBodyDiagram.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/FreeBodyDiagram.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/App.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Controllers/CalculatorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Controllers/CalculatorController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Controllers/VectorHoverDetailsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Controllers/VectorHoverDetailsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Enums/SolverType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Enums/SolverType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Systems/FreeBodyDiagram.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Systems/FreeBodyDiagram.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Systems/FreeBodyLogic.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Systems/FreeBodyLogic.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Systems/ImportExportManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Systems/ImportExportManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Systems/VisualVector.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Systems/VisualVector.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Util/Calculator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Util/Calculator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Util/Config.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/newtonssecondlawmotioncalculator/Util/Config.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,6 +45,65 @@
     &quot;accountId&quot;: &quot;976ea8d1-980e-4927-82db-0c7dc8111f46&quot;
   }
 }</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.000013042686283" />
+      <entry key="S60" value="1.0134184969647186" />
+      <entry key="M2" value="1.4662424209233924" />
+      <entry key="M5" value="5.5525894895062" />
+      <entry key="M10" value="11.813295364981334" />
+      <entry key="M15" value="15.78120914153927" />
+      <entry key="M30" value="21.522357343658502" />
+      <entry key="H1" value="25.33906945851921" />
+      <entry key="H2" value="27.551728493301034" />
+      <entry key="H4" value="28.744706552551285" />
+      <entry key="D1" value="29.78630335527073" />
+      <entry key="W1" value="29.96936010198491" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="2.424239442578216E-90" />
+      <entry key="S5" value="1.4332829032691941E-36" />
+      <entry key="S10" value="1.2844955779944842E-18" />
+      <entry key="S30" value="1.5101797631222981E-6" />
+      <entry key="S60" value="0.0017009273218729756" />
+      <entry key="M2" value="0.05918882924655184" />
+      <entry key="M5" value="0.6442197094368755" />
+      <entry key="M10" value="1.9095396485167302" />
+      <entry key="M15" value="2.9477161528506652" />
+      <entry key="M30" value="4.749879692682774" />
+      <entry key="H1" value="6.130413605687749" />
+      <entry key="H2" value="6.993504352771344" />
+      <entry key="H4" value="7.477292674220667" />
+      <entry key="D1" value="7.910037855905013" />
+      <entry key="W1" value="7.98707668204078" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="2.3127999366918925E-5" />
+      <entry key="MS500" value="0.11825720584069947" />
+      <entry key="S2" value="0.5864174746159394" />
+      <entry key="S5" value="0.8077607776096082" />
+      <entry key="S10" value="0.8987551266110297" />
+      <entry key="S30" value="0.9650583353896599" />
+      <entry key="S60" value="0.9973549332733007" />
+      <entry key="M2" value="1.514309985175618" />
+      <entry key="M5" value="6.184463953499098" />
+      <entry key="M10" value="13.71002255050801" />
+      <entry key="M15" value="18.717280054848906" />
+      <entry key="M30" value="26.26397915982443" />
+      <entry key="H1" value="31.464487763729323" />
+      <entry key="H2" value="34.5424744353288" />
+      <entry key="H4" value="36.220548323163854" />
+      <entry key="D1" value="37.69608883015894" />
+      <entry key="W1" value="37.95640046260598" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0
 }</component>
@@ -51,8 +119,9 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "#33 on Solve-Feature",
+    "git-widget-placeholder": "Bug-Fixes",
     "kotlin-language-version-configured": "true",
+    "node.js.selected.package.tslint": "(autodetect)",
     "project.structure.last.edited": "SDKs",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
