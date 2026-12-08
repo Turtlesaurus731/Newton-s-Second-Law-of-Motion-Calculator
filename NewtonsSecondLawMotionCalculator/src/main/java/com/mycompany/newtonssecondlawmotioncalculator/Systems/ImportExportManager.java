@@ -19,8 +19,12 @@ import java.util.*;
 public class ImportExportManager {
     private static CalculatorController calculatorController;
 
+    private ImportExportManager() {
+        throw new Error("ImportExportManager is a utility system class. It cannot be instantiated");
+    }
+
     /**
-     * Initializes the ImportExportManager &
+     * Initializes the ImportExportManager and
      * cache the CalculatorController reference
      */
     public static void initialize() {

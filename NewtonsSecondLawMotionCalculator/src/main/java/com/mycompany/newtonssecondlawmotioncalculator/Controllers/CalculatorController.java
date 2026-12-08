@@ -79,8 +79,14 @@ public class CalculatorController implements Initializable {
     @FXML
     private Group outputAxes;
 
-    // Controller Properties
+    /**
+     * Determines whether the "Show Net" checkbox is ticked.
+     */
     public boolean netResultIsSelected;
+
+    /**
+     * Determines which SolverType is currently selected
+     */
     public SolverType solverType = SolverType.NET_ACCELERATION;
 
     // Cached Controller References
@@ -299,10 +305,9 @@ public class CalculatorController implements Initializable {
     /**
      * The action handler for the "Info" button. This handler displays the information dialog.
      * @param actionEvent The action event
-     * @throws IOException
      */
     @FXML
-    public void onActionInfoButton(ActionEvent actionEvent) {
+    private void onActionInfoButton(ActionEvent actionEvent) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Information");
         alert.setHeaderText(null);

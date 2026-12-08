@@ -8,9 +8,19 @@ import lombok.Getter;
  * @author Daniel Haddadeen (2588731)
  */
 public enum SolverType {
+    /**
+     * SolverType for "Net Acceleration". All input vectors will be "Force" vectors.
+     */
     NET_ACCELERATION("Net Acceleration"),
+
+    /**
+     * SolverType for "Net Force". All input vectors will be "Acceleration" vectors.
+     */
     NET_FORCE("Net Force");
 
+    /**
+     * The name of the SolverType as displayed in the "Solve For:" ComboBox.
+     */
     @Getter private final String name;
 
     SolverType(String name) {
