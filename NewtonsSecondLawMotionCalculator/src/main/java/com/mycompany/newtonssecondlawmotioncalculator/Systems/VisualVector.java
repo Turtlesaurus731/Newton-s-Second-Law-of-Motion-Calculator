@@ -54,6 +54,13 @@ public class VisualVector {
     private Timeline hoverPulseAnimation;
     private final Scale arrowHeadScale = new Scale(1, 1);
 
+    /**
+     * Constructs a visual vector given a UUID, a Vector, and a VectorType
+     * @param uuid The UUID of the visual vector
+     * @param vector The physics vector to associate to the visual vector
+     * @param vectorType The VectorType of the VisualVector
+     * @throws IOException The IOException in case arrow doesn't initialize properly
+     */
     public VisualVector(String uuid, Vector2d vector, VectorType vectorType) throws IOException {
         this.uuid = uuid;
         this.vector = vector;
@@ -64,6 +71,11 @@ public class VisualVector {
         initializeHovering();
     }
 
+    /**
+     * Constructs a visual vector using only a given VectorType
+     * @param vectorType The VectorType for the VisualVector
+     * @throws IOException The IOException if the arrow is not initialized properly
+     */
     public VisualVector(VectorType vectorType) throws IOException {
         this.uuid = UUID.randomUUID().toString();
         this.vector = new Vector2d();
@@ -74,6 +86,13 @@ public class VisualVector {
         initializeHovering();
     }
 
+    /**
+     * Constructs a visual vector using only a given VectorType and color. The passed
+     * color will override default colors.
+     * @param vectorType The VectorType for the VisualVector
+     * @param color The color the VisualVector's arrow will be rendered in
+     * @throws IOException The IOException if the arrow is not initialized properly
+     */
     public VisualVector(VectorType vectorType, Color color) throws IOException {
         this.uuid = UUID.randomUUID().toString();
         this.vector = new Vector2d();
@@ -88,6 +107,7 @@ public class VisualVector {
 
     /**
      * Initializes ArrowController and caches arrow nodes for the VisualVector
+     * @throws IOException The IO exception in case the loader didn't initialize properly
      */
     public void initializeArrow() throws IOException {
         this.arrowLoader = App.getFXMLLoader("arrow");
@@ -132,7 +152,7 @@ public class VisualVector {
      * @param endY The end point Y
      * @return The root of the arrow created
      */
-    public Pane render(double originX, double originY, double endX, double endY) throws IOException {
+    public Pane render(double originX, double originY, double endX, double endY) {
         arrowController.setPoints(originX, endX, originY, endY);
         arrowController.setColor(color);
         return arrowRoot;
@@ -253,7 +273,7 @@ public class VisualVector {
      * @param isDarkMode Whether the application is in dark mode or not
      */
     private void updateColor(boolean isDarkMode) {
-        Map<VectorType, Color> vectorTypeColorMap = Config.vectorTypeToColor.get(isDarkMode);
+        Map<VectorType, Color> vectorTypeColorMap = Config.VECTOR_TYPE_TO_COLOR.get(isDarkMode);
         color = vectorTypeColorMap.get(vectorType);
 
         if (arrowController != null) {
@@ -277,7 +297,7 @@ public class VisualVector {
     }
 
     /**
-     * Updates stored vector physics coordinates (used by net force & net acceleration on re-render).
+     * Updates stored vector physics coordinates (used by net force and net acceleration on re-render).
      * @param newVector The new vector physics coordinates
      */
     public void setVector(Vector2d newVector) {

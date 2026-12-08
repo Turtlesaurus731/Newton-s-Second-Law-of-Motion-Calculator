@@ -32,6 +32,15 @@ public class FreeBodyDiagram {
     @Getter private static VisualVector componentVectorX;
     @Getter private static VisualVector componentVectorY;
 
+    private FreeBodyDiagram() {
+        throw new Error("FreeBodyDiagram is a system container class. It cannot be instantiated");
+    }
+
+    /**
+     * Initializes the FreeBodyDiagram renderer by creating and caching the following objects;
+     * netAcceleration, netForce visual vectors and the xy component visual vectors
+     * @throws IOException The IOException in case the arrow FXML didn't initialize properly.
+     */
     public static void initialize() throws IOException {
         calculatorController = App.getCalculatorController();
         output = calculatorController.getOutput();
@@ -102,13 +111,14 @@ public class FreeBodyDiagram {
 
     /**
      * Renders all the force vectors, net force vector, net acceleration vector
+     * @throws IOException The IOException in case arrow is not properly initialized.
      */
     public static void render() throws IOException {
         resetDiagram();
 
         List<VisualVector> visualVectors = new ArrayList<>(FreeBodyLogic.getVisualVectors().values());
 
-        // Avoids drawing net force arrow and net accel arrow if there is nothing
+        // Avoids drawing net force arrow and net acceleration arrow if there is nothing
         if (visualVectors.isEmpty()) {
             return;
         }

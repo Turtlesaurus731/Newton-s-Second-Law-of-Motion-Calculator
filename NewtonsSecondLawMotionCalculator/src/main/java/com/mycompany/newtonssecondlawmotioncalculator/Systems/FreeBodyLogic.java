@@ -9,7 +9,7 @@ import org.joml.Vector2d;
 import java.util.*;
 
 /**
- * FreeBodyLogic container & utility class that does calculations and stores values
+ * FreeBodyLogic container and utility class that does calculations and stores values
  *
  * @author Daniel Haddadeen (2588731)
  */
@@ -21,6 +21,10 @@ public class FreeBodyLogic {
     @Getter private static Vector2d netAccelerationVector;
     @Getter private static double mass;
     @Getter private static double unitPixelRatio;
+
+    private FreeBodyLogic() throws Error {
+        throw new Error("FreeBodyLogic is a system container class. It cannot be instantiated");
+    }
 
     /**
      * Returns all the force vectors including net force,
@@ -45,7 +49,7 @@ public class FreeBodyLogic {
     }
 
     /**
-     * Sets the force vector and updates net force vector & net acceleration vector where possible
+     * Sets the force vector and updates net force vector and net acceleration vector where possible
      * @param uuid The UUID of the force vector
      * @param forceVector The force vector to add
      */
@@ -55,7 +59,7 @@ public class FreeBodyLogic {
     }
 
     /**
-     * Removes the force vector and updates net force vector & net acceleration vector where possible
+     * Removes the force vector and updates net force vector and net acceleration vector where possible
      * @param uuid The UUID of the force vector
      */
     public static void removeForceVector(String uuid) {
@@ -64,7 +68,7 @@ public class FreeBodyLogic {
     }
 
     /**
-     * Sets the acceleration vector and updates net force vector & net acceleration vector where possible
+     * Sets the acceleration vector and updates net force vector and net acceleration vector where possible
      * @param uuid The UUID of the acceleration vector
      * @param forceVector The acceleration vector to add
      */
@@ -74,7 +78,7 @@ public class FreeBodyLogic {
     }
 
     /**
-     * Removes the acceleration vector and updates net force vector & net acceleration vector where possible
+     * Removes the acceleration vector and updates net force vector and net acceleration vector where possible
      * @param uuid The UUID of the acceleration vector
      */
     public static void removeAccelerationVector(String uuid) {

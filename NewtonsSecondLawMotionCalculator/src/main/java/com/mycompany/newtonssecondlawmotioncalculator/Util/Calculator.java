@@ -12,6 +12,10 @@ import java.util.List;
  * @author Daniel Haddadeen (2588731)
  */
 public class Calculator {
+    private Calculator() {
+        throw new Error("Calculator is a utility class. It cannot be instantiated");
+    }
+
     /**
      * Calculates the net force vector given a multitude of force vectors
      * @param forceVectors The force vectors in Newtons
