@@ -195,8 +195,17 @@ public class CalculatorController implements Initializable {
         String xString = xForceVectorTextField.getText();
         String yString = yForceVectorTextField.getText();
 
-        double x = Double.valueOf(xString);
-        double y = Double.valueOf(yString);
+        // Coordinates default to 0
+        double x = 0;
+        double y = 0;
+
+        // Try-catch each individual coordinate so 1 exception doesn't obstruct the other
+        // coordinate from being loaded
+        try { x = Double.parseDouble(xString); } catch (Exception e) {
+            // Ignored
+        } try { y = Double.parseDouble(yString); } catch (Exception e) {
+            // Ignored
+        }
 
         String uuid = UUID.randomUUID().toString();
         Vector2d vector = new Vector2d(x, y);
