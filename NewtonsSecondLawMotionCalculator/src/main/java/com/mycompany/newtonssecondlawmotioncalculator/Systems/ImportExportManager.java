@@ -221,7 +221,7 @@ public class ImportExportManager {
         calculatorController.getSolveForComboBox().setValue(solverName);
 
         // Load mass
-        calculatorController.getMassTextField().setText(optionsData[0]);
+        calculatorController.getMassTextField().setText(optionsData[1]);
         FreeBodyLogic.setMass(mass);
 
         // Load net result check box
